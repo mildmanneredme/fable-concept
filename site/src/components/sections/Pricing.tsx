@@ -52,7 +52,11 @@ export function Pricing() {
               <span className="t-title" style={{ display: "block", marginTop: "0.2rem" }}>{t.name}</span>
             </div>
             <p className="t-body" style={{ color: "var(--ink-soft)", margin: 0, maxWidth: "52ch" }}>{t.detail}</p>
-            <span className="font-mono tariff-price">{t.price}<span style={{ color: "var(--ink-faint)", fontSize: "0.6875rem" }}> flat</span></span>
+            <span className="font-mono tariff-price">
+              {t.price === "$0" ? "Free" : (
+                <>{t.price}<span style={{ color: "var(--ink-faint)", fontSize: "0.6875rem" }}> flat</span></>
+              )}
+            </span>
           </div>
         ))}
       </div>

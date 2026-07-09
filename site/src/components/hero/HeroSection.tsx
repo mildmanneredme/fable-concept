@@ -33,7 +33,7 @@ export function HeroSection() {
           transition={reduce ? { duration: 0 } : { duration: 0.5, delay: 0.25 }}
           style={{ maxWidth: "56ch", marginTop: "1.6rem" }}
         >
-          A $40,000 quote at home. A fifth of that in Bangkok — if you can trust the number.
+          A $42,000 quote at home. A fifth of that in Bangkok — if you can trust the number.
           Drop a quote below and watch it get read, line by line: every implant brand, every
           missing bone graft, every warranty that only says <em>yes</em>.
         </motion.p>

@@ -54,6 +54,21 @@ const analysisBySample: Record<SampleId, QuoteAnalysis> = {
 /** Tiny delay so the UI's staged reveal reads like a real call, not an instant swap. */
 const settle = (ms = 260) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * Pull the server's specific error copy out of a non-OK response so the UI can show
+ * it (413 "File too large", 422 "This doesn't look like a … quote" + reason) instead
+ * of one generic string. Falls back to `fallback` if the body isn't JSON.
+ */
+async function errorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = (await res.json()) as { error?: string; reason?: string };
+    const msg = typeof body.error === "string" && body.error ? body.error : fallback;
+    return body.reason ? `${msg} ${body.reason}` : msg;
+  } catch {
+    return fallback;
+  }
+}
+
 // --- Quote analysis (hero) -------------------------------------------------
 export async function analyzeSample(id: SampleId): Promise<QuoteAnalysis> {
   if (USE_FIXTURES) {
@@ -65,7 +80,7 @@ export async function analyzeSample(id: SampleId): Promise<QuoteAnalysis> {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ sampleId: id }),
   });
-  if (!res.ok) throw new Error(`analyze failed: ${res.status}`);
+  if (!res.ok) throw new Error(await errorMessage(res, `analyze failed: ${res.status}`));
   return (await res.json()) as QuoteAnalysis;
 }
 
@@ -78,7 +93,11 @@ export async function analyzeFile(file: File): Promise<QuoteAnalysis> {
   const form = new FormData();
   form.append("file", file);
   const res = await fetch("/api/analyze", { method: "POST", body: form });
-  if (!res.ok) throw new Error(`analyze failed: ${res.status}`);
+  if (!res.ok) {
+    throw new Error(
+      await errorMessage(res, "This file isn't readable as a quote. Try a PDF or a photo of the printed page."),
+    );
+  }
   return (await res.json()) as QuoteAnalysis;
 }
 

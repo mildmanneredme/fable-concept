@@ -63,13 +63,16 @@ severities and all cost math live in code, not in the model; every AI output is 
 ### Run it
 
 ```bash
-cp .env.example .env   # fill in GEMINI_API_KEY (site) + REPLICATE/ELEVENLABS (asset regen only)
+cp .env.example .env        # fill in GEMINI_API_KEY (site) + REPLICATE/ELEVENLABS (asset regen only)
+ln -s ../.env site/.env.local   # Next only loads env from site/; this symlink (gitignored) points it at the root .env
 npm install
-npm run dev -w site    # → http://localhost:3000
+npm run dev -w site         # → http://localhost:3000
 ```
 
 `npm run build -w site` for a production build. `npm run smoke -w site` runs the live API
-smoke test. The site needs only `GEMINI_API_KEY` at runtime.
+smoke test. The site needs only `GEMINI_API_KEY` at runtime — and it reads it through
+`site/.env.local`, so the symlink step above is required on a fresh clone (`/api/health`
+reports `hasGeminiKey:false` without it).
 
 ## The launch film
 

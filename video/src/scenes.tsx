@@ -408,7 +408,7 @@ export const S5Product: React.FC<{ scene: SceneData }> = ({ scene }) => {
       >
         <PaperCard style={{ padding: "26px 30px 12px", opacity: cardIn.opacity, transform: cardIn.transform }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-            <div style={{ fontFamily: FR, fontWeight: 500, fontSize: 30, color: C.ink }}>Sukhumvit33 Dental Studio</div>
+            <div style={{ fontFamily: FR, fontWeight: 500, fontSize: 30, color: C.ink }}>Sukhumvit 33 Dental Studio</div>
             <Eyebrow size={13} color={C.inkFaint}>
               sample quote · THB
             </Eyebrow>
@@ -536,7 +536,10 @@ const MarginItem: React.FC<{ note: string; at: number; stamp: string }> = ({ not
 };
 
 const CompareGrid: React.FC = () => {
-  const cols = ["", "Sukhumvit33", "Bangkok Smile", "Riverside Dental"];
+  // The three labeled fictional clinics used across the site (Sukhumvit 33 is the
+  // cheap-looking, under-specified quote — highlighted; the other two are the honest
+  // and middle quotes). No real clinic names appear here.
+  const cols = ["", "Sukhumvit 33 Dental Studio", "Siam Smile Institute", "Chao Phraya International Dental"];
   type Cell = { t: string; c: string };
   const ink: (t: string) => Cell = (t) => ({ t, c: C.ink });
   const jade: (t: string) => Cell = (t) => ({ t, c: C.jade });
@@ -548,7 +551,7 @@ const CompareGrid: React.FC = () => {
     { label: "Bone graft", cells: [flag("MISSING"), jade("included"), flag("MISSING")] },
     { label: "True cost", cells: [ink("THB 111–149k"), ink("THB 138k"), ink("THB 120k")] },
   ];
-  const colW = 300;
+  const colW = 340;
   const labelW = 210;
   return (
     <div
@@ -560,6 +563,12 @@ const CompareGrid: React.FC = () => {
         padding: "10px 18px",
       }}
     >
+      {/* fictional-clinic disclosure — matches the ledger card above */}
+      <div style={{ padding: "2px 12px 6px" }}>
+        <Eyebrow size={12} color={C.inkFaint}>
+          Sample data. Fictional clinics.
+        </Eyebrow>
+      </div>
       {/* header */}
       <div style={{ display: "flex", borderBottom: `1.5px solid ${C.ink}` }}>
         {cols.map((c, i) => (
@@ -570,8 +579,9 @@ const CompareGrid: React.FC = () => {
               padding: "10px 12px",
               fontFamily: PM,
               fontWeight: 600,
-              fontSize: 17,
-              letterSpacing: "0.04em",
+              fontSize: 15,
+              lineHeight: 1.2,
+              letterSpacing: "0.03em",
               textTransform: "uppercase",
               color: i === 1 ? C.flag : C.inkSoft,
             }}

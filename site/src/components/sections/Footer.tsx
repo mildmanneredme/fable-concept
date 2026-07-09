@@ -37,6 +37,10 @@ export function Footer() {
             for demonstration.
           </p>
           <p className="disclosure">
+            Ambient footage on this page is AI-generated (synthetic imagery), created for demonstration —
+            not documentary footage of any real place.
+          </p>
+          <p className="disclosure">
             Built as a concept demonstration — not a live service. Flagged for your review; not medical
             or financial advice.
           </p>

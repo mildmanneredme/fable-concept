@@ -52,6 +52,26 @@ function comparePrompt(analyses: QuoteAnalysis[]): string {
   ].join("\n");
 }
 
+/** Align the quotes, retrying once on an upstream flake (mirrors the analyze route). */
+async function runComparison(
+  analyses: QuoteAnalysis[],
+): Promise<{ rows: ComparisonRow[]; verdictNote: string }> {
+  const opts = { model: GEMINI_MODELS.fast, temperature: 0.2 } as const;
+  try {
+    return await generateJSON<{ rows: ComparisonRow[]; verdictNote: string }>(
+      comparePrompt(analyses),
+      comparisonSchema,
+      opts,
+    );
+  } catch {
+    return await generateJSON<{ rows: ComparisonRow[]; verdictNote: string }>(
+      comparePrompt(analyses),
+      comparisonSchema,
+      opts,
+    );
+  }
+}
+
 export async function POST(req: Request) {
   let analyses: QuoteAnalysis[];
   try {
@@ -70,11 +90,7 @@ export async function POST(req: Request) {
 
   let result: { rows: ComparisonRow[]; verdictNote: string };
   try {
-    result = await generateJSON<{ rows: ComparisonRow[]; verdictNote: string }>(
-      comparePrompt(analyses),
-      comparisonSchema,
-      { model: GEMINI_MODELS.fast, temperature: 0.2 },
-    );
+    result = await runComparison(analyses);
   } catch {
     return NextResponse.json(
       { error: "The comparison is temporarily unavailable. Please try again." },

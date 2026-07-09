@@ -15,12 +15,16 @@ export function CopilotPanel({ analysis }: { analysis: QuoteAnalysis }) {
   const reduce = useReducedMotion();
   const [brief, setBrief] = useState<ConsultationBrief | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const load = async () => {
     if (loading || brief) return;
+    setError(null);
     setLoading(true);
     try {
       setBrief(await getConsultationBrief(analysis));
+    } catch {
+      setError("The consultation brief is temporarily unavailable — please try again.");
     } finally {
       setLoading(false);
     }
@@ -41,15 +45,21 @@ export function CopilotPanel({ analysis }: { analysis: QuoteAnalysis }) {
       </p>
 
       {!brief && (
-        <button
-          type="button"
-          className="btn btn-secondary"
-          style={{ marginTop: "1.2rem" }}
-          onClick={load}
-          disabled={loading}
-        >
-          {loading ? "Reading the quote…" : "Build my question list"}
-        </button>
+        <div style={{ marginTop: "1.2rem" }}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={load}
+            disabled={loading}
+          >
+            {loading ? "Reading the quote…" : "Build my question list"}
+          </button>
+          {error && (
+            <p className="t-small" role="alert" style={{ marginTop: "0.8rem", color: "var(--flag)" }}>
+              {error}
+            </p>
+          )}
+        </div>
       )}
 
       <AnimatePresence>

@@ -5,7 +5,9 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "build:manifest": "node scripts/build-manifest.mjs",
-    "render": "remotion render src/index.ts LaunchFilm ../assets/videos/patientside-launch-film.mp4 --codec=h264 --crf=18 --props={\"bed\":false}",
+    "render:raw": "remotion render src/index.ts LaunchFilm out/launch-intermediate.mp4 --codec=h264 --crf=18",
+    "master": "ffmpeg -y -i out/launch-intermediate.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart ../assets/videos/patientside-launch-film.mp4",
+    "render": "npm run render:raw && npm run master",
     "compositions": "remotion compositions src/index.ts"
   },
   "dependencies": {

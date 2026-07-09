@@ -145,7 +145,7 @@ function s2Html() {
     .footer { margin-top:34px; font-size:10px; font-style:italic; color:#9aa7b2; text-align:center; }
   </style></head><body>
     <div class="band">
-      <div class="brand">Sukhumvit<span>33</span> Dental Studio</div>
+      <div class="brand">Sukhumvit <span>33</span> Dental Studio</div>
       <div class="tagline">Smart smiles · Sukhumvit Soi 33, Bangkok · LINE @skv33dental</div>
     </div>
     <div class="wrap">
@@ -257,6 +257,10 @@ function s3Html() {
 }
 
 /* --------------------------------------------------------- thai discharge -- */
+// SINGLE SOURCE OF TRUTH: the visible text rendered here is mirrored verbatim in the
+// Records Bridge on-screen "source" (THAI_DOC in site/src/components/sections/AftercareBridge.tsx).
+// Keep them identical — the demo streams the live translation of THIS PDF next to that text,
+// so any drift makes the anti-hallucination feature look like it invented facts.
 function thaiHtml() {
   return `<!doctype html><html lang="th"><head><meta charset="utf-8"><style>
     * { box-sizing:border-box; }
@@ -276,7 +280,7 @@ function thaiHtml() {
     .footer { margin-top:26px; padding-top:10px; border-top:1px solid #d9e2dd; font-size:10.5px; font-style:italic; color:#8a938d; text-align:center; }
   </style></head><body>
     <div class="head">
-      <div class="clinic">คลินิกทันตกรรมสยามสไมล์ <span class="en">(Siam Smile Dental — คลินิกสมมติ)</span></div>
+      <div class="clinic">สถาบันทันตกรรมสยามสไมล์ <span class="en">(Siam Smile Institute — คลินิกสมมติ)</span></div>
       <div class="addr">128 ถนนราชดำริ แขวงลุมพินี เขตปทุมวัน กรุงเทพฯ 10330 · โทร 02-000-0001</div>
     </div>
     <div class="doct">ใบสรุปการรักษาและการดูแลหลังผ่าตัด</div>

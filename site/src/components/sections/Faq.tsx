@@ -29,7 +29,7 @@ const FAQ = [
   },
   {
     q: "What happens to my documents?",
-    a: "In this concept demonstration, sample documents ship with the site and nothing you drop in is stored. A production build would process records for the analysis you request and nothing else.",
+    a: "Nothing you drop in is stored by this site. To read a document, it is sent to Google's Gemini API, which produces the analysis you request and nothing else. In this concept demonstration the built-in samples ship with the site; a production build would apply the same rule — processed for your analysis, never retained here.",
   },
 ];
 

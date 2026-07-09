@@ -16,7 +16,7 @@ export function FounderTrust() {
       letter="I"
       label="Independence"
       title="The only advisor on your side of the table."
-      lede="Every other advisor in this market is paid by the clinic they send you to. That is not a flaw in how they work — it is how they are built. We built the opposite."
+      lede="Almost every advisor in this market is paid by the clinic they send you to. That is not a flaw in how they work — it is how they are built. We built the opposite."
     >
       <div className="two-up" style={{ alignItems: "start" }}>
         <ul style={{ display: "grid", gap: "1.2rem", margin: 0, padding: 0, listStyle: "none" }}>

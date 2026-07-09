@@ -1,5 +1,5 @@
 {
-  "sourceLabel": "Sukhumvit33 Dental Studio",
+  "sourceLabel": "Sukhumvit 33 Dental Studio",
   "isSample": true,
   "currency": "THB",
   "lineItems": [
@@ -35,43 +35,44 @@
   "warrantyTerms": "Warranty: Yes",
   "statedInclusions": [
     "Free airport pickup",
-    "English-speaking staff"
+    "English-speaking staff",
+    "Consultation"
   ],
   "checklist": [
     {
       "item": "Implant system named in writing",
       "status": "missing",
-      "note": "No specific implant brand or system is named.",
+      "note": "Only generic 'Titanium dental implant' is mentioned; no brand or system is named.",
       "severity": "high"
     },
     {
       "item": "Crown material named",
       "status": "vague",
-      "note": "Porcelain crown is listed but specific material class is not specified.",
+      "note": "Listed as 'Porcelain crown' without specifying the material class (e.g., zirconia).",
       "severity": "high"
     },
     {
       "item": "Bone graft included and priced",
       "status": "missing",
-      "note": "Bone grafting is not mentioned or priced.",
+      "note": "No mention of bone grafting or sinus lifts.",
       "severity": "high"
     },
     {
       "item": "Medications included (antibiotics + pain relief)",
       "status": "missing",
-      "note": "Post-surgical medications are not mentioned.",
+      "note": "No mention of post-surgical medications.",
       "severity": "high"
     },
     {
       "item": "Diagnostic imaging included (CBCT / panoramic)",
       "status": "missing",
-      "note": "Diagnostic imaging (CBCT/X-ray) is not mentioned.",
+      "note": "No diagnostic imaging (CBCT or panoramic X-ray) is listed or priced.",
       "severity": "high"
     },
     {
       "item": "Number of follow-up visits stated",
       "status": "missing",
-      "note": "Number of follow-up visits is not stated.",
+      "note": "Number of follow-up visits is not specified.",
       "severity": "high"
     },
     {
@@ -83,19 +84,19 @@
     {
       "item": "Warranty terms in writing (duration + what is covered)",
       "status": "vague",
-      "note": "Warranty is marked 'Yes' but lacks duration and scope.",
+      "note": "States 'Warranty: Yes' but provides no duration or scope details.",
       "severity": "high"
     },
     {
       "item": "Sedation / hospital overage terms stated",
       "status": "missing",
-      "note": "Sedation or hospital overage terms are not mentioned.",
+      "note": "No sedation or hospital overage terms are mentioned.",
       "severity": "medium"
     },
     {
       "item": "Stated policy if a crown or implant fails after month 4",
       "status": "missing",
-      "note": "No policy is stated for crown or implant failure after returning home.",
+      "note": "No policy stated for crown or implant failure after returning home.",
       "severity": "high"
     }
   ],
@@ -117,5 +118,5 @@
       "procedureKey": "implant_crown"
     }
   },
-  "confidenceNote": "High confidence. The document is highly legible and structured, with clear pricing and line items."
+  "confidenceNote": "High confidence. The document is highly legible and structured, though it is a sample document."
 }

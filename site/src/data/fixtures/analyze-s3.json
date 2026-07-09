@@ -8,7 +8,7 @@
       "description": "Panoramic X-ray & CBCT (3D imaging)",
       "brandOrMaterial": null,
       "quantity": 1,
-      "unitPriceTHB": 4000,
+      "unitPriceTHB": null,
       "totalTHB": 4000,
       "visitsIncluded": null
     },
@@ -17,7 +17,7 @@
       "description": "Consultation & treatment plan",
       "brandOrMaterial": null,
       "quantity": 1,
-      "unitPriceTHB": 1500,
+      "unitPriceTHB": null,
       "totalTHB": 1500,
       "visitsIncluded": null
     },
@@ -26,7 +26,7 @@
       "description": "Dental implant — Osstem TS III (4.0×10mm)",
       "brandOrMaterial": "Osstem TS III",
       "quantity": 2,
-      "unitPriceTHB": 38000,
+      "unitPriceTHB": null,
       "totalTHB": 76000,
       "visitsIncluded": null
     },
@@ -35,7 +35,7 @@
       "description": "Crown — zirconia",
       "brandOrMaterial": "zirconia",
       "quantity": 2,
-      "unitPriceTHB": 14000,
+      "unitPriceTHB": null,
       "totalTHB": 28000,
       "visitsIncluded": null
     },
@@ -77,49 +77,49 @@
     {
       "item": "Implant system named in writing",
       "status": "specified",
-      "note": "Osstem TS III (4.0x10mm) is specified.",
+      "note": "Osstem TS III implant system is specified.",
       "severity": "high"
     },
     {
       "item": "Crown material named",
       "status": "specified",
-      "note": "Zirconia is specified for the crowns.",
+      "note": "Zirconia material is specified for the crowns.",
       "severity": "high"
     },
     {
       "item": "Bone graft included and priced",
       "status": "vague",
-      "note": "Bone graft is listed as TBD and assessed on the day.",
+      "note": "Bone graft is listed but marked as TBD and assessed on the day.",
       "severity": "high"
     },
     {
       "item": "Medications included (antibiotics + pain relief)",
       "status": "specified",
-      "note": "Medications (antibiotics & analgesics) are included at 1,000 THB.",
+      "note": "Antibiotics and analgesics are included for 1,000 THB.",
       "severity": "high"
     },
     {
       "item": "Diagnostic imaging included (CBCT / panoramic)",
       "status": "specified",
-      "note": "Panoramic X-ray & CBCT (3D imaging) is priced at 4,000 THB.",
+      "note": "Panoramic X-ray and CBCT are included and priced at 4,000 THB.",
       "severity": "high"
     },
     {
       "item": "Number of follow-up visits stated",
       "status": "vague",
-      "note": "Stated that number of follow-up visits is confirmed after treatment plan is finalised.",
+      "note": "Follow-up visits are mentioned but the exact number is not specified.",
       "severity": "high"
     },
     {
       "item": "Revision / complication policy in writing",
       "status": "specified",
-      "note": "Revision of failed implant within warranty period is at no charge.",
+      "note": "Failed implant revision within the warranty period is covered at no charge.",
       "severity": "high"
     },
     {
       "item": "Warranty terms in writing (duration + what is covered)",
       "status": "specified",
-      "note": "3-year warranty on implant fixture and 2-year on crown.",
+      "note": "3-year warranty on implant fixture and 2-year warranty on crown specified.",
       "severity": "high"
     },
     {
@@ -131,7 +131,7 @@
     {
       "item": "Stated policy if a crown or implant fails after month 4",
       "status": "missing",
-      "note": "No specific policy for failure after returning home.",
+      "note": "No specific policy stated for crown/implant failure after returning home.",
       "severity": "high"
     }
   ],
@@ -151,5 +151,5 @@
       "procedureKey": "implant_crown"
     }
   },
-  "confidenceNote": "Extremely high confidence. The document is clear, legible, and structured with explicit pricing."
+  "confidenceNote": "High confidence: The document is clear, legible, and structured with explicit pricing and terms."
 }

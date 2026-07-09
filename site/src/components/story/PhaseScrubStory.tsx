@@ -273,11 +273,22 @@ function StoryStage({
       s.animating = true
       const startY = window.scrollY
       const startTs = performance.now()
+      // The scroll position this animation last drove to. If the real scrollY has
+      // moved away from it by more than a few px between frames, something else is
+      // driving the scroll (a scrollbar drag, or Home/End/PageDown which we don't
+      // intercept) — yield instead of fighting it ~60x/second.
+      let lastSet = startY
       const tick = (now: number) => {
+        if (Math.abs(window.scrollY - lastSet) > 4) {
+          s.animating = false
+          s.cooldownUntil = performance.now() + 400
+          return
+        }
         const t = Math.min(1, (now - startTs) / duration)
         // behavior:'instant' so the per-frame rAF scroll drives position directly;
         // a host `scroll-behavior:smooth` otherwise damps it (freeze-then-snap).
         window.scrollTo({ top: startY + (targetY - startY) * ease(t), behavior: 'instant' })
+        lastSet = window.scrollY
         if (t < 1 && s.animating) {
           s.raf = requestAnimationFrame(tick)
         } else {

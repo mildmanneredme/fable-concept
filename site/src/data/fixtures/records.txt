@@ -2,43 +2,51 @@ PATIENTSIDE RECORDS BRIDGE
 Prepared by Patientside Records Bridge — for clinical review by your practitioner.
 ————————————————————————————————————————
 
-**Date:** 12 June 2569
-**To:** Primary Care Provider / General Dental Practitioner
-**From:** Dr. K. (Sample Dentist), Siam Smile Dental
-**Patient:** Mr. R. T. (Sample Patient)
-**Age:** 58 years
-**HN:** PS-DEMO-0001
+To the Primary Care Physician / General Dental Practitioner,
 
-**Subject: Dental Treatment and Post-Operative Summary**
+**Re: Treatment and Post-Operative Care Summary**
+**Patient:** Mr. R. T. (Sample Patient)
+**Age:** 58
+**Hospital Number (HN):** PS-DEMO-0001
+**Date of Treatment:** 12 June 2026 
+
+**Clinic:** Siam Smile Institute (Fictional Clinic)
+**Address:** 128 Ratchadamri Road, Lumphini, Pathum Wan, Bangkok 10330
+**Phone:** 02-000-0001
 
 **Diagnosis**
 Loss of upper molars (teeth 16 and 26) with partial alveolar bone resorption.
 
 **Procedure Performed**
-Dental implant surgery at teeth 16 and 26 (2 implants) with concurrent bone grafting at both sites. The procedure was performed under local anaesthesia.
+Dental implant placement at teeth 16 and 26 (2 implants) with bone grafting at both sites, performed under local anaesthesia.
 
 **Materials Used**
-- Implant: Straumann BLX, size 4.0 x 10 mm (Lot No.: BLX-4010-2246A)
-- Bone Graft: Bio-Oss (Lot No.: 55A-2251)
+*   **Implants:** Straumann BLX, size 4.0 x 10 mm | Lot No.: BLX-4010-2246A
+*   **Bone Graft:** Bio-Oss | Lot No.: 55A-2251
 
 **Medications Prescribed**
-- Amoxicillin 500 mg: 1 capsule orally, 3 times a day after meals for 7 days.
-- Ibuprofen 400 mg: 1 tablet orally every 8 hours as needed for pain.
-- Chlorhexidine 0.12% mouthwash: Rinse mouth twice a day for 14 days.
+*   **Amoxicillin 500 mg:** 1 capsule orally, 3 times a day after meals, for 7 days.
+*   **Ibuprofen 400 mg:** 1 tablet orally every 8 hours as needed for pain.
+*   **Chlorhexidine 0.12% mouthwash:** Rinse twice a day for 14 days.
 
 **Post-Operative Instructions**
-The patient was instructed to apply a cold compress to the cheek for the first 24 hours, avoid vigorous mouth rinsing, and abstain from smoking. A soft diet is recommended, avoiding chewing on the surgical sites.
+*   Apply a cold compress to the cheek for the first 24 hours.
+*   Avoid vigorous rinsing and smoking.
+*   Maintain a soft diet and avoid chewing on the surgical sites.
 
 **Follow-Up Protocol**
-- 7 to 10 days: Suture removal and wound inspection.
-- 3 months: Assessment of osseointegration (bone-to-implant fusion).
-- 4 to 6 months: Impressions and placement of permanent zirconia crowns.
+*   **In 7–10 days:** Suture removal and wound inspection.
+*   **In 3 months:** Osseointegration check.
+*   **In 4–6 months:** Impressions and placement of permanent zirconia crowns.
 
 **Red-Flag Symptoms**
-Per the treating provider's instructions, the patient was advised to return immediately if they experience:
-- Fever exceeding 38.5 degrees Celsius
-- Increased swelling after the 3rd day
-- Uncontrolled bleeding
-- Severe pain that is not relieved by pain medication
+Per the treating provider's instructions, the patient was advised to seek immediate dental attention if they experience:
+*   High fever exceeding 38.5°C
+*   Increased swelling after the 3rd day
+*   Uncontrolled bleeding
+*   Severe pain not relieved by prescribed painkillers
+
+**Treating Provider:** Dr. K. (Sample Dentist)
+**License Number:** T.Sample-0000
 
 Source: Thai-language discharge summary (sample). Flagged for your review — not medical advice.

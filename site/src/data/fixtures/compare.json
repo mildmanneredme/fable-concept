@@ -5,7 +5,7 @@
       "quotedTotalTHB": 159700
     },
     {
-      "sourceLabel": "Sukhumvit33 Dental Studio",
+      "sourceLabel": "Sukhumvit 33 Dental Studio",
       "quotedTotalTHB": 90000
     },
     {
@@ -14,48 +14,6 @@
     }
   ],
   "rows": [
-    {
-      "procedureKey": "dental_implant",
-      "displayName": "Dental Implant",
-      "perQuote": [
-        {
-          "status": "specified",
-          "detail": "Straumann BLX, Roxolid SLActive x2 — ฿96,000",
-          "totalTHB": 96000
-        },
-        {
-          "status": "vague",
-          "detail": "Titanium dental implant x2 (brand unspecified) — ฿60,000",
-          "totalTHB": 60000
-        },
-        {
-          "status": "specified",
-          "detail": "Osstem TS III x2 — ฿76,000",
-          "totalTHB": 76000
-        }
-      ]
-    },
-    {
-      "procedureKey": "crown",
-      "displayName": "Crown",
-      "perQuote": [
-        {
-          "status": "specified",
-          "detail": "Monolithic zirconia x2 — ฿32,000",
-          "totalTHB": 32000
-        },
-        {
-          "status": "vague",
-          "detail": "Porcelain crown x2 — ฿30,000",
-          "totalTHB": 30000
-        },
-        {
-          "status": "specified",
-          "detail": "Zirconia x2 — ฿28,000",
-          "totalTHB": 28000
-        }
-      ]
-    },
     {
       "procedureKey": "consultation",
       "displayName": "Consultation & Planning",
@@ -78,12 +36,54 @@
       ]
     },
     {
+      "procedureKey": "dental_implant",
+      "displayName": "Dental Implant",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Straumann BLX, Roxolid SLActive x2 — ฿96,000",
+          "totalTHB": 96000
+        },
+        {
+          "status": "vague",
+          "detail": "Titanium dental implant x2 — ฿60,000",
+          "totalTHB": 60000
+        },
+        {
+          "status": "specified",
+          "detail": "Osstem TS III x2 — ฿76,000",
+          "totalTHB": 76000
+        }
+      ]
+    },
+    {
+      "procedureKey": "crown",
+      "displayName": "Dental Crown",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Monolithic zirconia x2 — ฿32,000",
+          "totalTHB": 32000
+        },
+        {
+          "status": "vague",
+          "detail": "Porcelain crown x2 — ฿30,000",
+          "totalTHB": 30000
+        },
+        {
+          "status": "specified",
+          "detail": "Zirconia crown x2 — ฿28,000",
+          "totalTHB": 28000
+        }
+      ]
+    },
+    {
       "procedureKey": "diagnostic_imaging",
       "displayName": "Diagnostic Imaging",
       "perQuote": [
         {
           "status": "specified",
-          "detail": "CBCT & panoramic X-ray — ฿4,500",
+          "detail": "CBCT (3D) & panoramic X-ray — ฿4,500",
           "totalTHB": 4500
         },
         {
@@ -114,13 +114,13 @@
         },
         {
           "status": "vague",
-          "detail": "Bone graft (details/price unspecified)",
+          "detail": "Bone graft — price not specified",
           "totalTHB": null
         }
       ]
     },
     {
-      "procedureKey": "airport_hotel_transfer",
+      "procedureKey": "transfer",
       "displayName": "Airport & Hotel Transfer",
       "perQuote": [
         {
@@ -151,7 +151,7 @@
         },
         {
           "status": "vague",
-          "detail": "Warranty: Yes (no terms specified)",
+          "detail": "Warranty: Yes",
           "totalTHB": null
         },
         {
@@ -188,7 +188,7 @@
       "perQuote": [
         {
           "status": "specified",
-          "detail": "4 post-operative follow-up visits — included",
+          "detail": "Post-operative follow-up visits (suture removal, healing checks, crown fit) x4",
           "totalTHB": null
         },
         {
@@ -198,7 +198,7 @@
         },
         {
           "status": "vague",
-          "detail": "Post-operative follow-up — details unspecified",
+          "detail": "Follow-up visits mentioned but details unspecified",
           "totalTHB": null
         }
       ]
@@ -219,11 +219,11 @@
         },
         {
           "status": "specified",
-          "detail": "Revision policy in writing",
+          "detail": "Revision policy included in writing",
           "totalTHB": null
         }
       ]
     }
   ],
-  "verdictNote": "For your review, the quotes differ significantly in the specificity of the implant brands, crown materials, and ancillary services like bone grafting and imaging. Siam Smile Institute and Chao Phraya International Dental provide detailed breakdowns of premium implant systems and written warranties, whereas Sukhumvit33 Dental Studio offers a lower-cost option but leaves the specific implant brand and warranty terms unspecified. We recommend confirming the exact implant brands, crown materials, and post-operative care inclusions in writing before proceeding with any clinic."
+  "verdictNote": "For your review, the quotes differ significantly in the level of detail provided and the implant brands proposed, with Siam Smile offering premium Straumann implants and Chao Phraya offering Osstem, while Sukhumvit 33 does not specify a brand. Additionally, Siam Smile and Chao Phraya include essential diagnostic imaging, medications, and bone grafting options that are absent or unpriced in the Sukhumvit 33 quote. We recommend confirming the exact implant brands, crown materials, and any potential bone grafting costs in writing before making your decision."
 }

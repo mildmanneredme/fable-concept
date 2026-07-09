@@ -133,6 +133,7 @@ export function Analyzer() {
       const analysis = await analyzeSample(id);
       setSlots((prev) => [...prev, { id, analysis, revealed: false }]);
       setActiveId(id);
+      setComparison(null); // a prior comparison no longer includes this quote
     } catch {
       setError("That quote couldn't be read. Try another sample, or a PDF or photo of the printed page.");
     } finally {
@@ -143,14 +144,25 @@ export function Analyzer() {
   const runFile = async (file: File) => {
     if (busyLabel) return;
     setError(null);
+    // Client-side pre-check so a too-large file fails fast with the right message.
+    if (file.size > 10 * 1024 * 1024) {
+      setError("File too large (max 10MB). Try a smaller PDF or a photo of the printed page.");
+      return;
+    }
     setBusyLabel(file.name);
     try {
       const analysis = await analyzeFile(file);
       const id = `upload-${++uploadCount.current}`;
       setSlots((prev) => [...prev, { id, analysis, revealed: false }]);
       setActiveId(id);
-    } catch {
-      setError("This file isn't readable as a quote. Try a PDF or a photo of the printed page.");
+      setComparison(null); // a prior comparison no longer includes this quote
+    } catch (err) {
+      // Surface the server's specific reason (413 too-large, 422 not-a-quote) when present.
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "This file isn't readable as a quote. Try a PDF or a photo of the printed page.",
+      );
     } finally {
       setBusyLabel(null);
     }
@@ -165,15 +177,23 @@ export function Analyzer() {
 
   const runCompare = async () => {
     if (slots.length < 2 || comparing) return;
+    setError(null);
     setComparing(true);
     try {
-      setComparison(await compareQuotes(slots.map((s) => s.analysis)));
+      // The compare API accepts 2–3 analyses; defensively cap to the first three.
+      const toCompare = slots.slice(0, 3).map((s) => s.analysis);
+      setComparison(await compareQuotes(toCompare));
+    } catch {
+      setError("The comparison is temporarily unavailable. Please try again.");
     } finally {
       setComparing(false);
     }
   };
 
-  const remaining = SAMPLES.filter((s) => !analyzedSampleIds.has(s.id));
+  // Cap analyses at 3 (the API's contract): once three quotes are analyzed, stop
+  // offering more sample chips so a 4-quote state — which the API rejects — is unreachable.
+  const remaining = slots.length >= 3 ? [] : SAMPLES.filter((s) => !analyzedSampleIds.has(s.id));
+  const compareCount = Math.min(slots.length, 3);
   const started = slots.length > 0 || busyLabel !== null;
 
   return (
@@ -232,8 +252,8 @@ export function Analyzer() {
         </p>
       )}
 
-      {/* Analyzing skeleton */}
-      {busyLabel && slots.length === 0 && (
+      {/* Analyzing skeleton — shown for every quote, including the 2nd and 3rd */}
+      {busyLabel && (
         <p className="font-mono t-small" style={{ marginTop: "1.6rem", color: "var(--ink-soft)" }}>
           Reading {busyLabel}… extracting line items and auditing for exclusions.
         </p>
@@ -299,7 +319,7 @@ export function Analyzer() {
             ) : (
               <>
                 <button className="btn btn-primary" onClick={runCompare} disabled={comparing}>
-                  {comparing ? "Aligning quotes…" : `Compare all ${slots.length}`}
+                  {comparing ? "Aligning quotes…" : `Compare all ${compareCount}`}
                 </button>
                 <span className="paper-tag">$99 — included in demo</span>
                 <span className="disclosure">Demo mode — no checkout. This is where the paid comparison would begin.</span>
