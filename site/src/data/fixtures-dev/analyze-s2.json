@@ -53,11 +53,11 @@
     { "item": "Crown material specified", "status": "vague", "note": "‘Ceramic crown’ — grade not stated; zirconia and PFM differ in price and strength.", "severity": "medium" },
     { "item": "Bone graft priced (or ruled out) for molar implants", "status": "missing", "note": "No graft line. Upper molars often need one — a likely on-site add-on.", "severity": "high" },
     { "item": "Medications / antibiotics included", "status": "missing", "note": "Antibiotics and painkillers not listed. Usually ฿500–1,500 extra.", "severity": "medium" },
-    { "item": "Imaging (CBCT / panoramic) included", "status": "vague", "note": "Panoramic (2D) only — no CBCT. A 3D scan is standard before implants.", "severity": "medium" },
+    { "item": "Imaging included", "status": "specified", "note": "Panoramic X-ray included — but ask for a 3D (CBCT) scan before surgery.", "severity": "low" },
     { "item": "Follow-up visit count stated", "status": "missing", "note": "Number of review visits not stated. Plan for a possible second trip.", "severity": "medium" },
     { "item": "Revision policy if a crown or implant fails", "status": "missing", "note": "No policy if a crown fails at month 4. Ask who pays, in writing.", "severity": "high" },
     { "item": "Warranty terms in writing", "status": "vague", "note": "‘Warranty: yes’ — no term, no coverage scope. Get it dated and signed.", "severity": "high" },
-    { "item": "Anesthesia / sedation itemized", "status": "vague", "note": "Local anesthesia assumed but not itemized.", "severity": "low" },
+    { "item": "Consultation and anesthesia included", "status": "specified", "note": "Consultation and local anesthesia bundled in the ฿4,000 line.", "severity": "low" },
     { "item": "What happens if you need a second trip", "status": "missing", "note": "Two-stage implants may need a return flight — not mentioned.", "severity": "medium" }
   ],
   "trueCost": {
