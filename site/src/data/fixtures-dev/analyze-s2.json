@@ -1,0 +1,78 @@
+{
+  "sourceLabel": "Sukhumvit 33 Dental Studio",
+  "isSample": true,
+  "currency": "THB",
+  "lineItems": [
+    {
+      "category": "implant",
+      "description": "Dental implant fixture, upper molar ×2",
+      "brandOrMaterial": null,
+      "quantity": 2,
+      "unitPriceTHB": 38000,
+      "totalTHB": 76000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "crown",
+      "description": "Ceramic crown ×2",
+      "brandOrMaterial": null,
+      "quantity": 2,
+      "unitPriceTHB": 18000,
+      "totalTHB": 36000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "other",
+      "description": "Abutment ×2",
+      "brandOrMaterial": null,
+      "quantity": 2,
+      "unitPriceTHB": 6000,
+      "totalTHB": 12000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "consult",
+      "description": "Consultation with panoramic X-ray",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 4000,
+      "totalTHB": 4000,
+      "visitsIncluded": 1
+    }
+  ],
+  "quotedTotalTHB": 128000,
+  "warrantyTerms": "Warranty: yes",
+  "statedInclusions": [
+    "Initial consultation",
+    "Panoramic X-ray",
+    "2 implant fixtures",
+    "2 crowns"
+  ],
+  "checklist": [
+    { "item": "Implant system named in writing", "status": "missing", "note": "No implant brand stated. A cheaper fixture is a different product, not a discount.", "severity": "high" },
+    { "item": "Crown material specified", "status": "vague", "note": "‘Ceramic crown’ — grade not stated; zirconia and PFM differ in price and strength.", "severity": "medium" },
+    { "item": "Bone graft priced (or ruled out) for molar implants", "status": "missing", "note": "No graft line. Upper molars often need one — a likely on-site add-on.", "severity": "high" },
+    { "item": "Medications / antibiotics included", "status": "missing", "note": "Antibiotics and painkillers not listed. Usually ฿500–1,500 extra.", "severity": "medium" },
+    { "item": "Imaging (CBCT / panoramic) included", "status": "vague", "note": "Panoramic (2D) only — no CBCT. A 3D scan is standard before implants.", "severity": "medium" },
+    { "item": "Follow-up visit count stated", "status": "missing", "note": "Number of review visits not stated. Plan for a possible second trip.", "severity": "medium" },
+    { "item": "Revision policy if a crown or implant fails", "status": "missing", "note": "No policy if a crown fails at month 4. Ask who pays, in writing.", "severity": "high" },
+    { "item": "Warranty terms in writing", "status": "vague", "note": "‘Warranty: yes’ — no term, no coverage scope. Get it dated and signed.", "severity": "high" },
+    { "item": "Anesthesia / sedation itemized", "status": "vague", "note": "Local anesthesia assumed but not itemized.", "severity": "low" },
+    { "item": "What happens if you need a second trip", "status": "missing", "note": "Two-stage implants may need a return flight — not mentioned.", "severity": "medium" }
+  ],
+  "trueCost": {
+    "quotedTHB": 128000,
+    "estimatedMissingTHB": {
+      "lowTHB": 22000,
+      "highTHB": 61000,
+      "assumptions": [
+        "Bone graft for 2 upper-molar sites (benchmark ฿8,000–25,000 per site).",
+        "Post-operative antibiotics and analgesics course (฿500–1,500).",
+        "One additional follow-up trip’s local costs if the case is two-stage.",
+        "Crown upgrade to a named zirconia if the ‘ceramic’ grade is basic."
+      ]
+    },
+    "benchmarkBandTHB": { "lowTHB": 90000, "highTHB": 170000, "procedureKey": "implant_crown_x2_upper_molar" }
+  },
+  "confidenceNote": "Moderate confidence. The document is short and omits several standard lines, so the true figure is a range, not a point. Missing items are marked, never guessed."
+}

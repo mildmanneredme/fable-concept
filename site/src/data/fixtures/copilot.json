@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "question": "Which specific brand and model of titanium dental implant is included in the 60,000 THB fee?",
+      "why": "Implant brands vary significantly in global availability; knowing the exact system ensures your local dentist can source parts for future maintenance.",
+      "demandInWriting": true
+    },
+    {
+      "question": "What specific material class is the 30,000 THB 'Porcelain crown' (e.g., Porcelain-Fused-to-Metal, E-max, Zirconia)?",
+      "why": "Different crown materials have varying levels of durability and aesthetic quality, which directly impacts the longevity of your restoration.",
+      "demandInWriting": true
+    },
+    {
+      "question": "If a bone graft is determined to be necessary during surgery, what is the exact cost?",
+      "why": "Bone grafting is a common requirement for implants but is missing from this quote, representing a potential hidden out-of-pocket expense.",
+      "demandInWriting": true
+    },
+    {
+      "question": "Are diagnostic imaging scans, such as a CBCT or panoramic X-ray, included in the consultation or billed separately?",
+      "why": "3D imaging is standard for safe implant placement, and unlisted scans can add unexpected fees to your final bill.",
+      "demandInWriting": true
+    },
+    {
+      "question": "The quote states 'Warranty: Yes'. What is the exact duration of this warranty, and does it cover both the implant fixture and the crown?",
+      "why": "A vague warranty offers no verifiable protection; you need clear terms to know exactly what is covered and for how many years.",
+      "demandInWriting": true
+    },
+    {
+      "question": "What is the clinic's written policy if the implant or crown fails after I return home (e.g., after month 4)?",
+      "why": "Understanding who pays for revisions, replacement parts, or travel if a complication occurs abroad prevents costly disputes later.",
+      "demandInWriting": true
+    },
+    {
+      "question": "Are post-surgical medications (antibiotics, pain relief) and the required follow-up visits included in the 90,000 THB total?",
+      "why": "These are necessary components of your recovery, and paying for them per-visit or per-prescription can inflate the overall cost of your treatment.",
+      "demandInWriting": true
+    }
+  ],
+  "explainers": [
+    {
+      "term": "implant",
+      "plainEnglish": "A titanium post surgically placed into the jawbone to act as an artificial root for a missing tooth."
+    },
+    {
+      "term": "crown",
+      "plainEnglish": "A custom-made cap placed over an implant or natural tooth to restore its shape, size, and function."
+    },
+    {
+      "term": "consult",
+      "plainEnglish": "An initial evaluation where the dentist examines your mouth, reviews scans, and finalizes your treatment plan."
+    },
+    {
+      "term": "titanium",
+      "plainEnglish": "A biocompatible metal widely used for dental implants because it safely fuses with human bone."
+    },
+    {
+      "term": "porcelain",
+      "plainEnglish": "A tooth-colored ceramic material used for crowns, which can be layered over metal or used as a solid block for durability."
+    },
+    {
+      "term": "bone graft",
+      "plainEnglish": "A procedure that adds bone material to your jaw to ensure it is thick and strong enough to securely hold an implant."
+    },
+    {
+      "term": "CBCT",
+      "plainEnglish": "A specialized 3D X-ray that provides detailed images of your bone structure and nerve pathways for safe, precise implant planning."
+    }
+  ]
+}

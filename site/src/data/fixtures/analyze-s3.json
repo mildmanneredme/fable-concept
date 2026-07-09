@@ -1,0 +1,155 @@
+{
+  "sourceLabel": "Chao Phraya International Dental",
+  "isSample": true,
+  "currency": "THB",
+  "lineItems": [
+    {
+      "category": "imaging",
+      "description": "Panoramic X-ray & CBCT (3D imaging)",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 4000,
+      "totalTHB": 4000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "consult",
+      "description": "Consultation & treatment plan",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 1500,
+      "totalTHB": 1500,
+      "visitsIncluded": null
+    },
+    {
+      "category": "implant",
+      "description": "Dental implant — Osstem TS III (4.0×10mm)",
+      "brandOrMaterial": "Osstem TS III",
+      "quantity": 2,
+      "unitPriceTHB": 38000,
+      "totalTHB": 76000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "crown",
+      "description": "Crown — zirconia",
+      "brandOrMaterial": "zirconia",
+      "quantity": 2,
+      "unitPriceTHB": 14000,
+      "totalTHB": 28000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "bone_graft",
+      "description": "Bone graft",
+      "brandOrMaterial": null,
+      "quantity": null,
+      "unitPriceTHB": null,
+      "totalTHB": null,
+      "visitsIncluded": null
+    },
+    {
+      "category": "medication",
+      "description": "Medications — antibiotics & analgesics",
+      "brandOrMaterial": null,
+      "quantity": null,
+      "unitPriceTHB": null,
+      "totalTHB": 1000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "transfer",
+      "description": "Airport & hotel transfer",
+      "brandOrMaterial": null,
+      "quantity": null,
+      "unitPriceTHB": null,
+      "totalTHB": null,
+      "visitsIncluded": null
+    }
+  ],
+  "quotedTotalTHB": 110500,
+  "warrantyTerms": "3-year warranty on the implant fixture and 2-year warranty on the crown, provided in writing.",
+  "statedInclusions": [
+    "Medications — antibiotics & analgesics",
+    "Airport & hotel transfer"
+  ],
+  "checklist": [
+    {
+      "item": "Implant system named in writing",
+      "status": "specified",
+      "note": "Osstem TS III (4.0x10mm) is specified.",
+      "severity": "high"
+    },
+    {
+      "item": "Crown material named",
+      "status": "specified",
+      "note": "Zirconia is specified.",
+      "severity": "high"
+    },
+    {
+      "item": "Bone graft included and priced",
+      "status": "vague",
+      "note": "Listed as TBD and assessed on the day of surgery.",
+      "severity": "high"
+    },
+    {
+      "item": "Medications included (antibiotics + pain relief)",
+      "status": "specified",
+      "note": "Antibiotics & analgesics are included and priced at 1,000 THB.",
+      "severity": "high"
+    },
+    {
+      "item": "Diagnostic imaging included (CBCT / panoramic)",
+      "status": "specified",
+      "note": "Panoramic X-ray & CBCT are priced at 4,000 THB.",
+      "severity": "high"
+    },
+    {
+      "item": "Number of follow-up visits stated",
+      "status": "vague",
+      "note": "Stated that the number of visits is confirmed after the plan is finalised.",
+      "severity": "high"
+    },
+    {
+      "item": "Revision / complication policy in writing",
+      "status": "specified",
+      "note": "Revision of failed implant within warranty is free of charge.",
+      "severity": "high"
+    },
+    {
+      "item": "Warranty terms in writing (duration + what is covered)",
+      "status": "specified",
+      "note": "3-year warranty on implant fixture and 2-year on crown.",
+      "severity": "high"
+    },
+    {
+      "item": "Sedation / hospital overage terms stated",
+      "status": "missing",
+      "note": "No mention of sedation or hospital overage terms.",
+      "severity": "medium"
+    },
+    {
+      "item": "Stated policy if a crown or implant fails after month 4",
+      "status": "missing",
+      "note": "No specific policy for post-month 4 / home-country failure.",
+      "severity": "high"
+    }
+  ],
+  "trueCost": {
+    "quotedTHB": 110500,
+    "estimatedMissingTHB": {
+      "lowTHB": 17500,
+      "highTHB": 53000,
+      "assumptions": [
+        "Bone graft / ridge augmentation not firm (vague): ฿8,000–฿25,000 per implant site × 2 implant sites = ฿16,000–฿50,000.",
+        "Follow-up / post-op visit not firm (vague): ฿500–฿1,000 per visit × 3 visits (assumed) = ฿1,500–฿3,000."
+      ]
+    },
+    "benchmarkBandTHB": {
+      "lowTHB": 90000,
+      "highTHB": 170000,
+      "procedureKey": "implant_crown"
+    }
+  },
+  "confidenceNote": "High confidence. The document is clear, legible, and structured with explicit pricing and terms."
+}

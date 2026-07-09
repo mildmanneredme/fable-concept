@@ -1,0 +1,229 @@
+{
+  "quotes": [
+    {
+      "sourceLabel": "Siam Smile Institute",
+      "quotedTotalTHB": 159700
+    },
+    {
+      "sourceLabel": "Sukhumvit33 Dental Studio",
+      "quotedTotalTHB": 90000
+    },
+    {
+      "sourceLabel": "Chao Phraya International Dental",
+      "quotedTotalTHB": 110500
+    }
+  ],
+  "rows": [
+    {
+      "procedureKey": "dental_implants",
+      "displayName": "Dental Implants",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Straumann BLX, Roxolid SLActive (x2) — ฿96,000",
+          "totalTHB": 96000
+        },
+        {
+          "status": "vague",
+          "detail": "Titanium dental implant (x2) — ฿60,000",
+          "totalTHB": 60000
+        },
+        {
+          "status": "specified",
+          "detail": "Osstem TS III (x2) — ฿76,000",
+          "totalTHB": 76000
+        }
+      ]
+    },
+    {
+      "procedureKey": "crowns",
+      "displayName": "Crowns",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Monolithic zirconia (x2) — ฿32,000",
+          "totalTHB": 32000
+        },
+        {
+          "status": "vague",
+          "detail": "Porcelain crown (x2) — ฿30,000",
+          "totalTHB": 30000
+        },
+        {
+          "status": "specified",
+          "detail": "Zirconia (x2) — ฿28,000",
+          "totalTHB": 28000
+        }
+      ]
+    },
+    {
+      "procedureKey": "consultation_planning",
+      "displayName": "Consultation & Planning",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Consultation & digital treatment planning — ฿2,000",
+          "totalTHB": 2000
+        },
+        {
+          "status": "vague",
+          "detail": "Consultation — price not specified",
+          "totalTHB": null
+        },
+        {
+          "status": "specified",
+          "detail": "Consultation & treatment plan — ฿1,500",
+          "totalTHB": 1500
+        }
+      ]
+    },
+    {
+      "procedureKey": "diagnostic_imaging",
+      "displayName": "Diagnostic Imaging",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "CBCT (3D) & panoramic X-ray — ฿4,500",
+          "totalTHB": 4500
+        },
+        {
+          "status": "missing",
+          "detail": "not in quote",
+          "totalTHB": null
+        },
+        {
+          "status": "specified",
+          "detail": "Panoramic X-ray & CBCT — ฿4,000",
+          "totalTHB": 4000
+        }
+      ]
+    },
+    {
+      "procedureKey": "bone_graft",
+      "displayName": "Bone Graft",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Bio-Oss xenograft (x2) — ฿24,000",
+          "totalTHB": 24000
+        },
+        {
+          "status": "missing",
+          "detail": "not in quote",
+          "totalTHB": null
+        },
+        {
+          "status": "vague",
+          "detail": "Bone graft — price not specified",
+          "totalTHB": null
+        }
+      ]
+    },
+    {
+      "procedureKey": "airport_transfer",
+      "displayName": "Airport & Hotel Transfer",
+      "perQuote": [
+        {
+          "status": "missing",
+          "detail": "not in quote",
+          "totalTHB": null
+        },
+        {
+          "status": "vague",
+          "detail": "Free airport pickup",
+          "totalTHB": null
+        },
+        {
+          "status": "specified",
+          "detail": "Airport & hotel transfer — included",
+          "totalTHB": null
+        }
+      ]
+    },
+    {
+      "procedureKey": "warranty",
+      "displayName": "Warranty",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "5-year written warranty on implant fixtures and crowns",
+          "totalTHB": null
+        },
+        {
+          "status": "vague",
+          "detail": "Warranty mentioned without specific terms",
+          "totalTHB": null
+        },
+        {
+          "status": "specified",
+          "detail": "3-year warranty on implant fixture, 2-year on crown",
+          "totalTHB": null
+        }
+      ]
+    },
+    {
+      "procedureKey": "medications",
+      "displayName": "Medications",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Amoxicillin, analgesics, chlorhexidine rinse — ฿1,200",
+          "totalTHB": 1200
+        },
+        {
+          "status": "missing",
+          "detail": "not in quote",
+          "totalTHB": null
+        },
+        {
+          "status": "specified",
+          "detail": "Antibiotics & analgesics — ฿1,000",
+          "totalTHB": 1000
+        }
+      ]
+    },
+    {
+      "procedureKey": "follow_up_visits",
+      "displayName": "Follow-up Visits",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Post-operative follow-up visits (suture removal, healing checks, crown fit) — included",
+          "totalTHB": null
+        },
+        {
+          "status": "missing",
+          "detail": "not in quote",
+          "totalTHB": null
+        },
+        {
+          "status": "vague",
+          "detail": "Follow-up visits mentioned but not detailed",
+          "totalTHB": null
+        }
+      ]
+    },
+    {
+      "procedureKey": "revision_policy",
+      "displayName": "Revision Policy",
+      "perQuote": [
+        {
+          "status": "specified",
+          "detail": "Covers failure of osseointegration and material defects",
+          "totalTHB": null
+        },
+        {
+          "status": "missing",
+          "detail": "not in quote",
+          "totalTHB": null
+        },
+        {
+          "status": "specified",
+          "detail": "Revision policy provided in writing",
+          "totalTHB": null
+        }
+      ]
+    }
+  ],
+  "verdictNote": "For your review, the quotes differ significantly in the level of detail provided and the specific implant brands proposed, with Siam Smile specifying premium Straumann implants and Chao Phraya offering Osstem, while Sukhumvit33 does not name the implant system. Additionally, essential components like diagnostic imaging, bone grafting, and medications are fully itemized in some quotes but missing or vague in others. We recommend confirming the exact implant brands, crown materials, and any potential extra fees for bone grafting or follow-up care in writing before proceeding."
+}

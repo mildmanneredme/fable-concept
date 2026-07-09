@@ -36,21 +36,47 @@ export function getGeminiClient(): GoogleGenAI {
 }
 
 /**
+ * A single content part. Either text or an inline binary file (PDF / image),
+ * base64-encoded. `contents` accepts a plain string (shorthand for one text part)
+ * or an ordered array of parts for multimodal (document + prompt) requests.
+ */
+export type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
+export type Contents = string | Part[];
+
+/** Build a multimodal file part from raw bytes. Used for PDFs and photo uploads. */
+export function filePart(bytes: Uint8Array | ArrayBuffer, mimeType: string): Part {
+  const buf = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes;
+  return { inlineData: { mimeType, data: Buffer.from(buf).toString("base64") } };
+}
+
+export interface GenOptions {
+  model?: string;
+  /** Temperature — kept ≤ 0.3 across the product for determinism / low hallucination. */
+  temperature?: number;
+  /** Optional system instruction. */
+  system?: string;
+}
+
+/**
  * Generate a JSON object constrained to `schema` (a Gemini responseSchema).
+ * `contents` may be a prompt string or multimodal parts (e.g. a PDF + instructions).
  * Returns the parsed object typed as T.
  */
 export async function generateJSON<T = unknown>(
-  prompt: string,
+  contents: Contents,
   schema: unknown,
-  model: string = GEMINI_MODELS.fast
+  opts: GenOptions = {}
 ): Promise<T> {
+  const { model = GEMINI_MODELS.fast, temperature = 0.2, system } = opts;
   const res = await getGeminiClient().models.generateContent({
     model,
-    contents: prompt,
+    contents: contents as never,
     config: {
+      temperature,
       responseMimeType: "application/json",
       // Gemini's responseSchema is a Schema-shaped object; typed loosely here.
       responseSchema: schema as never,
+      ...(system ? { systemInstruction: system } : {}),
     },
   });
   const text = res.text ?? "";
@@ -60,14 +86,20 @@ export async function generateJSON<T = unknown>(
 
 /**
  * Stream plain text from Gemini as an async generator of string chunks.
+ * `contents` may be a prompt string or multimodal parts (e.g. a Thai PDF + instructions).
  */
 export async function* streamText(
-  prompt: string,
-  model: string = GEMINI_MODELS.fast
+  contents: Contents,
+  opts: GenOptions = {}
 ): AsyncGenerator<string> {
+  const { model = GEMINI_MODELS.fast, temperature = 0.2, system } = opts;
   const stream = await getGeminiClient().models.generateContentStream({
     model,
-    contents: prompt,
+    contents: contents as never,
+    config: {
+      temperature,
+      ...(system ? { systemInstruction: system } : {}),
+    },
   });
   for await (const chunk of stream) {
     const t = chunk.text;

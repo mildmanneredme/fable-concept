@@ -1,0 +1,82 @@
+{
+  "quotes": [
+    { "sourceLabel": "Siam Smile Institute", "quotedTotalTHB": 185000 },
+    { "sourceLabel": "Sukhumvit 33 Dental Studio", "quotedTotalTHB": 128000 },
+    { "sourceLabel": "Chao Phraya International Dental", "quotedTotalTHB": 152000 }
+  ],
+  "rows": [
+    {
+      "procedureKey": "implant_fixture",
+      "displayName": "Implant fixtures (×2)",
+      "perQuote": [
+        { "status": "specified", "detail": "Straumann BLX Ø4.1×10 ×2 — ฿104,000", "totalTHB": 104000 },
+        { "status": "vague", "detail": "Unbranded fixture ×2 — ฿76,000", "totalTHB": 76000 },
+        { "status": "specified", "detail": "Osstem TS III ×2 — ฿88,000", "totalTHB": 88000 }
+      ]
+    },
+    {
+      "procedureKey": "crown",
+      "displayName": "Crowns (×2)",
+      "perQuote": [
+        { "status": "specified", "detail": "Monolithic zirconia ×2 — ฿42,000", "totalTHB": 42000 },
+        { "status": "vague", "detail": "‘Ceramic’ crown ×2 — ฿36,000", "totalTHB": 36000 },
+        { "status": "specified", "detail": "Zirconia ×2 — ฿34,000", "totalTHB": 34000 }
+      ]
+    },
+    {
+      "procedureKey": "bone_graft",
+      "displayName": "Bone graft (2 sites)",
+      "perQuote": [
+        { "status": "specified", "detail": "Geistlich Bio-Oss ×2 — ฿22,000", "totalTHB": 22000 },
+        { "status": "missing", "detail": "not in quote", "totalTHB": null },
+        { "status": "vague", "detail": "‘if required, TBD’ — uncapped", "totalTHB": null }
+      ]
+    },
+    {
+      "procedureKey": "medication",
+      "displayName": "Medications (antibiotics + analgesics)",
+      "perQuote": [
+        { "status": "specified", "detail": "Included — ฿1,200", "totalTHB": 1200 },
+        { "status": "missing", "detail": "not in quote", "totalTHB": null },
+        { "status": "specified", "detail": "Included — ฿900", "totalTHB": 900 }
+      ]
+    },
+    {
+      "procedureKey": "imaging",
+      "displayName": "Imaging (CBCT / panoramic)",
+      "perQuote": [
+        { "status": "specified", "detail": "CBCT + panoramic — ฿4,300", "totalTHB": 4300 },
+        { "status": "vague", "detail": "Panoramic (2D) only — no CBCT", "totalTHB": null },
+        { "status": "specified", "detail": "CBCT + panoramic — ฿3,800", "totalTHB": 3800 }
+      ]
+    },
+    {
+      "procedureKey": "warranty",
+      "displayName": "Warranty in writing",
+      "perQuote": [
+        { "status": "specified", "detail": "5 yr — material & workmanship", "totalTHB": null },
+        { "status": "vague", "detail": "‘Warranty: yes’ — no term", "totalTHB": null },
+        { "status": "specified", "detail": "3 yr — fixtures only", "totalTHB": null }
+      ]
+    },
+    {
+      "procedureKey": "follow_up",
+      "displayName": "Follow-up visits",
+      "perQuote": [
+        { "status": "specified", "detail": "3 reviews included", "totalTHB": null },
+        { "status": "missing", "detail": "not stated", "totalTHB": null },
+        { "status": "missing", "detail": "count not stated", "totalTHB": null }
+      ]
+    },
+    {
+      "procedureKey": "revision_policy",
+      "displayName": "Revision / failure policy",
+      "perQuote": [
+        { "status": "vague", "detail": "Replacement yes; travel not covered", "totalTHB": null },
+        { "status": "missing", "detail": "not in quote", "totalTHB": null },
+        { "status": "vague", "detail": "Fixture covered; crown unclear", "totalTHB": null }
+      ]
+    }
+  ],
+  "verdictNote": "On paper Sukhumvit 33 is ฿57,000 cheaper than Siam Smile. But it names no implant brand, prices no bone graft, and omits both medications and a revision policy — the three items that most often become on-site add-ons. For your review: the lowest quoted total here is not the lowest likely total."
+}

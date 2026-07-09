@@ -1,0 +1,155 @@
+{
+  "sourceLabel": "Siam Smile Institute",
+  "isSample": true,
+  "currency": "THB",
+  "lineItems": [
+    {
+      "category": "imaging",
+      "description": "Diagnostic imaging — CBCT (3D) & panoramic X-ray",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 4500,
+      "totalTHB": 4500,
+      "visitsIncluded": null
+    },
+    {
+      "category": "consult",
+      "description": "Consultation & digital treatment planning",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 2000,
+      "totalTHB": 2000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "implant",
+      "description": "Dental implant — Straumann BLX, Roxolid SLActive (4.0×10mm)",
+      "brandOrMaterial": "Straumann BLX, Roxolid SLActive",
+      "quantity": 2,
+      "unitPriceTHB": 48000,
+      "totalTHB": 96000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "bone_graft",
+      "description": "Bone graft — Bio-Oss xenograft, per site",
+      "brandOrMaterial": "Bio-Oss xenograft",
+      "quantity": 2,
+      "unitPriceTHB": 12000,
+      "totalTHB": 24000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "crown",
+      "description": "Crown — monolithic zirconia",
+      "brandOrMaterial": "monolithic zirconia",
+      "quantity": 2,
+      "unitPriceTHB": 16000,
+      "totalTHB": 32000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "medication",
+      "description": "Medications — Amoxicillin 500mg course, analgesics, chlorhexidine rinse",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": null,
+      "totalTHB": 1200,
+      "visitsIncluded": null
+    },
+    {
+      "category": "follow_up",
+      "description": "Post-operative follow-up visits (suture removal, healing checks, crown fit)",
+      "brandOrMaterial": null,
+      "quantity": 4,
+      "unitPriceTHB": null,
+      "totalTHB": null,
+      "visitsIncluded": 4
+    }
+  ],
+  "quotedTotalTHB": 159700,
+  "warrantyTerms": "5-year written warranty on implant fixtures and crowns. Covers failure of osseointegration and material defects. Excludes smoking-related failure and missed maintenance visits.",
+  "statedInclusions": [
+    "Amoxicillin 500mg course, analgesics, chlorhexidine rinse",
+    "Post-operative follow-up visits (suture removal, healing checks, crown fit)",
+    "Local anaesthesia"
+  ],
+  "checklist": [
+    {
+      "item": "Implant system named in writing",
+      "status": "specified",
+      "note": "Straumann BLX, Roxolid SLActive is specified.",
+      "severity": "high"
+    },
+    {
+      "item": "Crown material named",
+      "status": "specified",
+      "note": "Monolithic zirconia is specified.",
+      "severity": "high"
+    },
+    {
+      "item": "Bone graft included and priced",
+      "status": "specified",
+      "note": "Bio-Oss xenograft is priced at 12,000 THB per site.",
+      "severity": "high"
+    },
+    {
+      "item": "Medications included (antibiotics + pain relief)",
+      "status": "specified",
+      "note": "Medications are listed and priced at 1,200 THB.",
+      "severity": "high"
+    },
+    {
+      "item": "Diagnostic imaging included (CBCT / panoramic)",
+      "status": "specified",
+      "note": "CBCT (3D) & panoramic X-ray is priced at 4,500 THB.",
+      "severity": "high"
+    },
+    {
+      "item": "Number of follow-up visits stated",
+      "status": "specified",
+      "note": "4 post-operative follow-up visits are explicitly included.",
+      "severity": "high"
+    },
+    {
+      "item": "Revision / complication policy in writing",
+      "status": "specified",
+      "note": "Replacement fixture, surgery, and crown remake are provided at no charge.",
+      "severity": "high"
+    },
+    {
+      "item": "Warranty terms in writing (duration + what is covered)",
+      "status": "specified",
+      "note": "5-year warranty on implants and crowns with clear scope and exclusions.",
+      "severity": "high"
+    },
+    {
+      "item": "Sedation / hospital overage terms stated",
+      "status": "vague",
+      "note": "Optional IV sedation is priced at 8,000 THB, but overage terms are not specified.",
+      "severity": "medium"
+    },
+    {
+      "item": "Stated policy if a crown or implant fails after month 4",
+      "status": "vague",
+      "note": "Complications reviewed by video, but travel costs or local repairs are not addressed.",
+      "severity": "high"
+    }
+  ],
+  "trueCost": {
+    "quotedTHB": 159700,
+    "estimatedMissingTHB": {
+      "lowTHB": 0,
+      "highTHB": 0,
+      "assumptions": [
+        "No high-severity exclusions priced — the quote specifies the surgical essentials."
+      ]
+    },
+    "benchmarkBandTHB": {
+      "lowTHB": 90000,
+      "highTHB": 170000,
+      "procedureKey": "implant_crown"
+    }
+  },
+  "confidenceNote": "The document is highly legible and structured, allowing for precise extraction of all line items and policies."
+}

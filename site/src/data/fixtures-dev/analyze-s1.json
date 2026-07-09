@@ -1,0 +1,112 @@
+{
+  "sourceLabel": "Siam Smile Institute",
+  "isSample": true,
+  "currency": "THB",
+  "lineItems": [
+    {
+      "category": "implant",
+      "description": "Straumann BLX implant, Ø4.1×10mm, upper molar ×2",
+      "brandOrMaterial": "Straumann BLX",
+      "quantity": 2,
+      "unitPriceTHB": 52000,
+      "totalTHB": 104000,
+      "visitsIncluded": 2
+    },
+    {
+      "category": "crown",
+      "description": "Monolithic zirconia crown, screw-retained ×2",
+      "brandOrMaterial": "Zirconia (monolithic)",
+      "quantity": 2,
+      "unitPriceTHB": 21000,
+      "totalTHB": 42000,
+      "visitsIncluded": 1
+    },
+    {
+      "category": "bone_graft",
+      "description": "Guided bone regeneration, 2 sites",
+      "brandOrMaterial": "Geistlich Bio-Oss",
+      "quantity": 2,
+      "unitPriceTHB": 11000,
+      "totalTHB": 22000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "imaging",
+      "description": "CBCT scan and panoramic radiograph",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 4300,
+      "totalTHB": 4300,
+      "visitsIncluded": null
+    },
+    {
+      "category": "medication",
+      "description": "Post-operative antibiotics and analgesics",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 1200,
+      "totalTHB": 1200,
+      "visitsIncluded": null
+    },
+    {
+      "category": "anesthesia",
+      "description": "Local anesthesia, itemized",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 3000,
+      "totalTHB": 3000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "consult",
+      "description": "Consultation and treatment planning",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 2500,
+      "totalTHB": 2500,
+      "visitsIncluded": 1
+    },
+    {
+      "category": "lab_fee",
+      "description": "Laboratory fee, custom abutments and crowns",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 6000,
+      "totalTHB": 6000,
+      "visitsIncluded": null
+    }
+  ],
+  "quotedTotalTHB": 185000,
+  "warrantyTerms": "5-year written warranty on implant fixtures and crowns; free replacement for failure due to material or workmanship.",
+  "statedInclusions": [
+    "CBCT and panoramic imaging",
+    "Post-operative antibiotics and analgesics",
+    "3 follow-up review visits",
+    "Local anesthesia",
+    "Laboratory fees for abutments and crowns"
+  ],
+  "checklist": [
+    { "item": "Implant system named in writing", "status": "specified", "note": "Straumann BLX named with diameter and length.", "severity": "high" },
+    { "item": "Crown material specified", "status": "specified", "note": "Monolithic zirconia, screw-retained.", "severity": "medium" },
+    { "item": "Bone graft priced (or ruled out) for molar implants", "status": "specified", "note": "Geistlich Bio-Oss, 2 sites, priced on the quote.", "severity": "high" },
+    { "item": "Medications / antibiotics included", "status": "specified", "note": "Post-op antibiotics and analgesics included.", "severity": "medium" },
+    { "item": "Imaging (CBCT / panoramic) included", "status": "specified", "note": "CBCT plus panoramic radiograph included.", "severity": "low" },
+    { "item": "Follow-up visit count stated", "status": "specified", "note": "3 review visits stated across the plan.", "severity": "medium" },
+    { "item": "Revision policy if a crown or implant fails", "status": "vague", "note": "Replacement is covered, but re-treatment travel costs are not addressed.", "severity": "medium" },
+    { "item": "Warranty terms in writing", "status": "specified", "note": "5-year written warranty, material and workmanship.", "severity": "high" },
+    { "item": "Anesthesia / sedation itemized", "status": "specified", "note": "Local anesthesia itemized separately.", "severity": "low" },
+    { "item": "What happens if you need a second trip", "status": "specified", "note": "Two-stage timeline stated; both stages are costed.", "severity": "medium" }
+  ],
+  "trueCost": {
+    "quotedTHB": 185000,
+    "estimatedMissingTHB": {
+      "lowTHB": 0,
+      "highTHB": 9000,
+      "assumptions": [
+        "Complication and revision travel is not covered — budget one contingency return flight if re-treatment is ever needed."
+      ]
+    },
+    "benchmarkBandTHB": { "lowTHB": 90000, "highTHB": 170000, "procedureKey": "implant_crown_x2_upper_molar" }
+  },
+  "confidenceNote": "High confidence. This quote itemizes brand, materials, imaging and inclusions; the figures are read directly from the document."
+}

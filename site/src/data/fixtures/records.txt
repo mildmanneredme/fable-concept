@@ -1,0 +1,51 @@
+PATIENTSIDE RECORDS BRIDGE
+Prepared by Patientside Records Bridge — for clinical review by your practitioner.
+————————————————————————————————————————
+
+Dear Colleague,
+
+Please find below a translated summary of the recent dental treatment for your patient, provided to assist with their ongoing care. 
+
+**Patient Details**
+*   **Name:** Mr. R. T. 
+*   **Hospital Number (HN):** PS-DEMO-0001
+*   **Age:** 58 years
+*   **Date of Treatment:** 12 June 2026 (2569 BE)
+*   **Treating Clinic:** Siam Smile Dental
+*   **Treating Provider:** Dr. K. (License No.: T.Sample-0000)
+
+**Diagnosis**
+Loss of upper molars (teeth 16 and 26) with partial alveolar bone resorption.
+
+**Procedure Performed**
+*   Dental implant surgery at teeth 16 and 26 (2 implants).
+*   Bone grafting performed at both sites.
+*   Procedure completed under local anaesthesia.
+
+**Materials Used**
+*   **Implants:** Straumann BLX, size 4.0 x 10 mm (Lot No.: BLX-4010-2246A)
+*   **Bone Graft:** Bio-Oss (Lot No.: 55A-2251)
+
+**Medications Prescribed**
+*   **Amoxicillin 500 mg:** 1 capsule orally 3 times a day after meals for 7 days.
+*   **Ibuprofen 400 mg:** 1 tablet orally every 8 hours as needed for pain.
+*   **Chlorhexidine 0.12% Mouthwash:** Rinse twice a day for 14 days.
+
+**Post-Operative Care Instructions**
+*   Apply a cold compress to the cheek during the first 24 hours.
+*   Strictly avoid vigorous mouth rinsing and smoking.
+*   Maintain a soft diet and avoid chewing on the surgical sites.
+
+**Follow-Up Schedule**
+*   **In 7–10 days:** Suture removal and wound inspection.
+*   **In 3 months:** Assessment of osseointegration (bone healing to the implants).
+*   **In 4–6 months:** Dental impressions and placement of permanent zirconia crowns.
+
+**Red-Flag Symptoms**
+Per the treating provider's instructions, the patient was advised to seek immediate attention if they experience any of the following:
+*   High fever exceeding 38.5°C.
+*   Increased swelling after the 3rd day.
+*   Uncontrolled or continuous bleeding.
+*   Severe pain that is not relieved by the prescribed painkillers.
+
+Source: Thai-language discharge summary (sample). Flagged for your review — not medical advice.

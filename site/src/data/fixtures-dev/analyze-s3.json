@@ -1,0 +1,130 @@
+{
+  "sourceLabel": "Chao Phraya International Dental",
+  "isSample": true,
+  "currency": "THB",
+  "lineItems": [
+    {
+      "category": "implant",
+      "description": "Osstem TS III implant, upper molar ×2",
+      "brandOrMaterial": "Osstem TS III",
+      "quantity": 2,
+      "unitPriceTHB": 44000,
+      "totalTHB": 88000,
+      "visitsIncluded": 2
+    },
+    {
+      "category": "crown",
+      "description": "Zirconia crown ×2",
+      "brandOrMaterial": "Zirconia",
+      "quantity": 2,
+      "unitPriceTHB": 17000,
+      "totalTHB": 34000,
+      "visitsIncluded": 1
+    },
+    {
+      "category": "other",
+      "description": "Custom abutment ×2",
+      "brandOrMaterial": null,
+      "quantity": 2,
+      "unitPriceTHB": 6500,
+      "totalTHB": 13000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "bone_graft",
+      "description": "Bone graft — if required, to be assessed on the day",
+      "brandOrMaterial": null,
+      "quantity": null,
+      "unitPriceTHB": null,
+      "totalTHB": null,
+      "visitsIncluded": null
+    },
+    {
+      "category": "imaging",
+      "description": "Panoramic radiograph and CBCT scan",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 3800,
+      "totalTHB": 3800,
+      "visitsIncluded": null
+    },
+    {
+      "category": "medication",
+      "description": "Antibiotics and painkillers",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 900,
+      "totalTHB": 900,
+      "visitsIncluded": null
+    },
+    {
+      "category": "anesthesia",
+      "description": "Local anesthesia",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 2300,
+      "totalTHB": 2300,
+      "visitsIncluded": null
+    },
+    {
+      "category": "transfer",
+      "description": "Airport transfer and hotel liaison",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 0,
+      "totalTHB": 0,
+      "visitsIncluded": null
+    },
+    {
+      "category": "consult",
+      "description": "Consultation",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 2000,
+      "totalTHB": 2000,
+      "visitsIncluded": 1
+    },
+    {
+      "category": "lab_fee",
+      "description": "Laboratory fee",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": 8000,
+      "totalTHB": 8000,
+      "visitsIncluded": null
+    }
+  ],
+  "quotedTotalTHB": 152000,
+  "warrantyTerms": "3-year warranty on implant fixtures.",
+  "statedInclusions": [
+    "Panoramic and CBCT imaging",
+    "Antibiotics and painkillers",
+    "Airport transfer and hotel liaison",
+    "Local anesthesia"
+  ],
+  "checklist": [
+    { "item": "Implant system named in writing", "status": "specified", "note": "Osstem TS III named.", "severity": "high" },
+    { "item": "Crown material specified", "status": "specified", "note": "Zirconia stated.", "severity": "medium" },
+    { "item": "Bone graft priced (or ruled out) for molar implants", "status": "vague", "note": "Graft ‘if required, TBD’ — cost open-ended. Ask for a written cap.", "severity": "high" },
+    { "item": "Medications / antibiotics included", "status": "specified", "note": "Antibiotics and painkillers included.", "severity": "medium" },
+    { "item": "Imaging (CBCT / panoramic) included", "status": "specified", "note": "Panoramic plus CBCT included.", "severity": "low" },
+    { "item": "Follow-up visit count stated", "status": "missing", "note": "Review-visit count not stated. Ask how many, and when.", "severity": "medium" },
+    { "item": "Revision policy if a crown or implant fails", "status": "vague", "note": "Warranty covers the fixture; crown-failure re-treatment is unclear.", "severity": "medium" },
+    { "item": "Warranty terms in writing", "status": "specified", "note": "3-year written warranty on fixtures (not crowns).", "severity": "high" },
+    { "item": "Anesthesia / sedation itemized", "status": "specified", "note": "Local anesthesia itemized.", "severity": "low" },
+    { "item": "What happens if you need a second trip", "status": "vague", "note": "Transfers included, but a two-stage return trip is not addressed.", "severity": "medium" }
+  ],
+  "trueCost": {
+    "quotedTHB": 152000,
+    "estimatedMissingTHB": {
+      "lowTHB": 0,
+      "highTHB": 30000,
+      "assumptions": [
+        "Open-ended bone graft ‘if required’ (฿8,000–25,000 per site) is uncapped.",
+        "Follow-up visits are unpriced (฿500–1,000 each)."
+      ]
+    },
+    "benchmarkBandTHB": { "lowTHB": 90000, "highTHB": 170000, "procedureKey": "implant_crown_x2_upper_molar" }
+  },
+  "confidenceNote": "Good confidence. The bone-graft line is conditional, so the final figure could move — treat ฿152,000 as a floor, not a ceiling."
+}

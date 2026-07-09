@@ -1,0 +1,62 @@
+{
+  "questions": [
+    {
+      "question": "Which implant system and model are these two fixtures? Please name the brand in writing.",
+      "why": "Your quote lists ‘dental implant fixture ×2’ with no brand. Straumann, Osstem and unbranded fixtures differ in price, published evidence, and whether a dentist at home can service them.",
+      "demandInWriting": true
+    },
+    {
+      "question": "Do the upper-molar sites need a bone graft, and if so, what is the fixed price?",
+      "why": "There is no graft line on the quote. Upper molar implants frequently need one, and it is a common on-site add-on of ฿8,000–25,000 per site.",
+      "demandInWriting": true
+    },
+    {
+      "question": "What antibiotics and painkillers will I be given, and are they included in the ฿128,000?",
+      "why": "No medications appear on the quote. A standard post-operative course is ฿500–1,500 and should be confirmed, not assumed.",
+      "demandInWriting": false
+    },
+    {
+      "question": "What is the exact warranty — how many years, and does it cover both the fixture and the crown?",
+      "why": "The quote says only ‘warranty: yes’. Ask for the term and scope, dated and signed, so it is enforceable after you fly home.",
+      "demandInWriting": true
+    },
+    {
+      "question": "If a crown or implant fails at month 4, who pays for the re-treatment and the return flight?",
+      "why": "No revision policy is stated. This is the single most expensive gap if something goes wrong once you are back home.",
+      "demandInWriting": true
+    },
+    {
+      "question": "How many follow-up visits are included, and can they all be done in one trip?",
+      "why": "The quote does not state a visit count. Two-stage implants may require a second visit — and possibly a second flight.",
+      "demandInWriting": false
+    },
+    {
+      "question": "Will a CBCT (3D) scan be taken before surgery, not just a panoramic X-ray?",
+      "why": "Only a panoramic (2D) X-ray is mentioned. A 3D scan is standard implant planning and affects placement safety.",
+      "demandInWriting": false
+    },
+    {
+      "question": "What grade is the ‘ceramic crown’ — monolithic zirconia, e.max, or porcelain-fused-to-metal?",
+      "why": "‘Ceramic’ covers materials that differ in strength, appearance and price. Confirm the exact material in writing.",
+      "demandInWriting": true
+    }
+  ],
+  "explainers": [
+    {
+      "term": "Dental implant fixture",
+      "plainEnglish": "The titanium screw placed in the jaw that a crown attaches to. The brand and model decide the long-term evidence and which dentist at home can service it later."
+    },
+    {
+      "term": "Bone graft",
+      "plainEnglish": "Added bone material to build up a site that is too thin for an implant. Upper back teeth often need it because the sinus sits close above them."
+    },
+    {
+      "term": "Zirconia crown",
+      "plainEnglish": "A strong, tooth-coloured ceramic cap. More durable and usually pricier than porcelain-fused-to-metal (PFM)."
+    },
+    {
+      "term": "Abutment",
+      "plainEnglish": "The connector piece between the implant screw and the crown. Sometimes priced separately, sometimes bundled into the crown fee."
+    }
+  ]
+}

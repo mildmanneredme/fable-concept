@@ -1,0 +1,121 @@
+{
+  "sourceLabel": "Sukhumvit33 Dental Studio",
+  "isSample": true,
+  "currency": "THB",
+  "lineItems": [
+    {
+      "category": "implant",
+      "description": "Titanium dental implant",
+      "brandOrMaterial": null,
+      "quantity": 2,
+      "unitPriceTHB": 30000,
+      "totalTHB": 60000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "crown",
+      "description": "Porcelain crown",
+      "brandOrMaterial": null,
+      "quantity": 2,
+      "unitPriceTHB": 15000,
+      "totalTHB": 30000,
+      "visitsIncluded": null
+    },
+    {
+      "category": "consult",
+      "description": "Consultation",
+      "brandOrMaterial": null,
+      "quantity": 1,
+      "unitPriceTHB": null,
+      "totalTHB": null,
+      "visitsIncluded": null
+    }
+  ],
+  "quotedTotalTHB": 90000,
+  "warrantyTerms": "Yes",
+  "statedInclusions": [
+    "Free airport pickup",
+    "English-speaking staff"
+  ],
+  "checklist": [
+    {
+      "item": "Implant system named in writing",
+      "status": "missing",
+      "note": "Only generic 'Titanium dental implant' is mentioned; no brand or system is named.",
+      "severity": "high"
+    },
+    {
+      "item": "Crown material named",
+      "status": "vague",
+      "note": "Only 'Porcelain crown' is mentioned without specifying the material class.",
+      "severity": "high"
+    },
+    {
+      "item": "Bone graft included and priced",
+      "status": "missing",
+      "note": "No mention of bone grafting or bone augmentation.",
+      "severity": "high"
+    },
+    {
+      "item": "Medications included (antibiotics + pain relief)",
+      "status": "missing",
+      "note": "No mention of post-surgical medications.",
+      "severity": "high"
+    },
+    {
+      "item": "Diagnostic imaging included (CBCT / panoramic)",
+      "status": "missing",
+      "note": "No mention of diagnostic imaging (CBCT or panoramic X-ray).",
+      "severity": "high"
+    },
+    {
+      "item": "Number of follow-up visits stated",
+      "status": "missing",
+      "note": "No mention of the number of follow-up visits included.",
+      "severity": "high"
+    },
+    {
+      "item": "Revision / complication policy in writing",
+      "status": "missing",
+      "note": "No revision or complication policy is stated.",
+      "severity": "high"
+    },
+    {
+      "item": "Warranty terms in writing (duration + what is covered)",
+      "status": "vague",
+      "note": "States 'Warranty: Yes' but does not specify duration or scope.",
+      "severity": "high"
+    },
+    {
+      "item": "Sedation / hospital overage terms stated",
+      "status": "missing",
+      "note": "No mention of sedation options or overage terms.",
+      "severity": "medium"
+    },
+    {
+      "item": "Stated policy if a crown or implant fails after month 4",
+      "status": "missing",
+      "note": "No policy stated for crown or implant failure after returning home.",
+      "severity": "high"
+    }
+  ],
+  "trueCost": {
+    "quotedTHB": 90000,
+    "estimatedMissingTHB": {
+      "lowTHB": 21000,
+      "highTHB": 59500,
+      "assumptions": [
+        "Bone graft / ridge augmentation not in quote: ฿8,000–฿25,000 per implant site × 2 implant sites = ฿16,000–฿50,000.",
+        "Post-surgical medication course not in quote: ฿500–฿1,500 per course = ฿500–฿1,500.",
+        "CBCT / CT scan (3D imaging) not in quote: ฿3,000–฿5,000 per scan = ฿3,000–฿5,000.",
+        "Follow-up / post-op visit not in quote: ฿500–฿1,000 per visit × 3 visits (assumed) = ฿1,500–฿3,000."
+      ]
+    },
+    "benchmarkBandTHB": {
+      "lowTHB": 90000,
+      "highTHB": 170000,
+      "procedureKey": "implant_crown"
+    }
+  },
+  "confidenceNote": "High confidence. The document is clear, legible, and has a simple layout."
+}
