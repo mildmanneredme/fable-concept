@@ -2,9 +2,8 @@
  * Frontend-owned UI types NOT covered by the shared contract in types.ts.
  *
  * INTEGRATION NOTE (for Agent B3):
- * - `Dossier` mirrors the shape B1 will export from src/data/dossiers.ts. When
- *   B1's file lands, reconcile field names there and delete the placeholder at
- *   src/data/fixtures-dev/dossiers.placeholder.ts.
+ * - `Dossier` is the UI shape. B1's rich src/data/dossiers.ts is mapped into it
+ *   inside dataSource.getDossiers() (the placeholder fixture has been removed).
  * - `SavingsBenchmark` is the shape the savings calculator consumes. B1's
  *   GET /api/benchmarks may return a superset/different shape (benchmarks.ts);
  *   map it into this type inside dataSource.ts (single-file change).

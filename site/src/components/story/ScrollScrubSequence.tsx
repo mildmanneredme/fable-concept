@@ -59,7 +59,7 @@ export function ScrollScrubSequence(props: ScrollScrubSequenceProps) {
 
   if (!effectsEnabled) {
     return (
-      <section className="relative min-h-[100dvh] overflow-hidden bg-dark-bg">
+      <section className="relative min-h-[100dvh] overflow-hidden bg-[#0b1119]">
         <Image
           src={props.poster}
           alt={props.posterAlt}
@@ -281,7 +281,7 @@ function ScrubStage({
 
   return (
     <ScrubProgressContext.Provider value={scrollYProgress}>
-      <div ref={wrapperRef} style={{ height: `${heightVh}vh` }} className="relative bg-dark-bg">
+      <div ref={wrapperRef} style={{ height: `${heightVh}vh` }} className="relative bg-[#0b1119]">
         <div className="sticky top-0 h-[100dvh] overflow-hidden">
           <Image
             src={poster}

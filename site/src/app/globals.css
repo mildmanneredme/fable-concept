@@ -103,7 +103,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  /* auto (not smooth): the scroll-story stepper animates window.scrollY itself
+     via rAF; CSS smooth-scroll fights it, freezing then snapping the scrub. */
+  scroll-behavior: auto;
 }
 
 body {

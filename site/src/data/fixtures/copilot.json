@@ -2,68 +2,72 @@
   "questions": [
     {
       "question": "Which specific brand and model of titanium dental implant is included in the 60,000 THB fee?",
-      "why": "Implant brands vary significantly in global availability; knowing the exact system ensures your local dentist can source parts for future maintenance.",
+      "why": "The quote lists a 'Titanium dental implant' but omits the brand. Knowing the exact manufacturer ensures you are receiving a reputable system with globally available parts for future maintenance.",
       "demandInWriting": true
     },
     {
-      "question": "What specific material class is the 30,000 THB 'Porcelain crown' (e.g., Porcelain-Fused-to-Metal, E-max, Zirconia)?",
-      "why": "Different crown materials have varying levels of durability and aesthetic quality, which directly impacts the longevity of your restoration.",
+      "question": "What specific material is the 'Porcelain crown' (quoted at 30,000 THB) made of?",
+      "why": "The term 'porcelain' is a broad category. You need to know if it is Porcelain-Fused-to-Metal (PFM), solid Zirconia, or E.max, as these materials have different durability and aesthetic properties.",
       "demandInWriting": true
     },
     {
-      "question": "If a bone graft is determined to be necessary during surgery, what is the exact cost?",
-      "why": "Bone grafting is a common requirement for implants but is missing from this quote, representing a potential hidden out-of-pocket expense.",
+      "question": "If a bone graft is determined to be necessary during the procedure, what will the exact cost be?",
+      "why": "Bone grafting is frequently required for implant stability but is entirely missing from this quote, representing a potential hidden cost.",
       "demandInWriting": true
     },
     {
-      "question": "Are diagnostic imaging scans, such as a CBCT or panoramic X-ray, included in the consultation or billed separately?",
-      "why": "3D imaging is standard for safe implant placement, and unlisted scans can add unexpected fees to your final bill.",
+      "question": "Are the costs for diagnostic imaging, specifically a CBCT scan, included in the current quote?",
+      "why": "Safe and precise implant placement requires 3D imaging. If this is not included in the 'Consultation' or implant fee, it will be an additional out-of-pocket expense.",
       "demandInWriting": true
     },
     {
-      "question": "The quote states 'Warranty: Yes'. What is the exact duration of this warranty, and does it cover both the implant fixture and the crown?",
-      "why": "A vague warranty offers no verifiable protection; you need clear terms to know exactly what is covered and for how many years.",
+      "question": "What are the specific terms, duration, and coverage details for the item listed simply as 'Warranty: Yes'?",
+      "why": "A vague warranty offers no actionable protection. You need to know exactly how many years are covered, what conditions void it, and whether it covers the implant fixture, the crown, or both.",
       "demandInWriting": true
     },
     {
-      "question": "What is the clinic's written policy if the implant or crown fails after I return home (e.g., after month 4)?",
-      "why": "Understanding who pays for revisions, replacement parts, or travel if a complication occurs abroad prevents costly disputes later.",
+      "question": "What is the clinic's written policy if the implant fails to integrate or the crown fractures after I return home?",
+      "why": "Cross-border dental care carries the risk of delayed complications. You need to know if the clinic will cover revision costs or assist with local remediation if an issue arises after month 4.",
       "demandInWriting": true
     },
     {
-      "question": "Are post-surgical medications (antibiotics, pain relief) and the required follow-up visits included in the 90,000 THB total?",
-      "why": "These are necessary components of your recovery, and paying for them per-visit or per-prescription can inflate the overall cost of your treatment.",
+      "question": "Are post-surgical medications (antibiotics and pain relief) and all necessary follow-up visits included in the 90,000 THB total?",
+      "why": "These are essential components of surgical recovery. If they are billed separately, your final total will be higher than the quoted estimate.",
       "demandInWriting": true
     }
   ],
   "explainers": [
     {
-      "term": "implant",
-      "plainEnglish": "A titanium post surgically placed into the jawbone to act as an artificial root for a missing tooth."
+      "term": "Dental Implant",
+      "plainEnglish": "A small titanium post surgically placed into the jawbone to act as an artificial root for a missing tooth."
     },
     {
-      "term": "crown",
-      "plainEnglish": "A custom-made cap placed over an implant or natural tooth to restore its shape, size, and function."
+      "term": "Crown",
+      "plainEnglish": "A custom-made artificial tooth or cap that is attached to the top of the dental implant to restore function and appearance."
     },
     {
-      "term": "consult",
-      "plainEnglish": "An initial evaluation where the dentist examines your mouth, reviews scans, and finalizes your treatment plan."
+      "term": "Consultation",
+      "plainEnglish": "The initial appointment where the dentist examines your mouth, reviews imaging, and finalizes the clinical treatment plan."
     },
     {
-      "term": "titanium",
-      "plainEnglish": "A biocompatible metal widely used for dental implants because it safely fuses with human bone."
+      "term": "Bone Graft",
+      "plainEnglish": "A procedure that adds bone material to your jaw to ensure there is enough solid foundation to securely hold a dental implant."
     },
     {
-      "term": "porcelain",
-      "plainEnglish": "A tooth-colored ceramic material used for crowns, which can be layered over metal or used as a solid block for durability."
+      "term": "CBCT (Cone Beam Computed Tomography)",
+      "plainEnglish": "A specialized 3D X-ray that provides highly detailed images of your bone, nerves, and tissues, essential for safe implant surgery."
     },
     {
-      "term": "bone graft",
-      "plainEnglish": "A procedure that adds bone material to your jaw to ensure it is thick and strong enough to securely hold an implant."
+      "term": "Titanium",
+      "plainEnglish": "A strong, lightweight, and biocompatible metal widely used for implants because it naturally fuses with human bone."
     },
     {
-      "term": "CBCT",
-      "plainEnglish": "A specialized 3D X-ray that provides detailed images of your bone structure and nerve pathways for safe, precise implant planning."
+      "term": "Porcelain / Zirconia",
+      "plainEnglish": "Ceramic materials used to make the visible part of the artificial tooth; Zirconia is a highly durable, modern type of ceramic often preferred for implants."
+    },
+    {
+      "term": "Osseointegration",
+      "plainEnglish": "The biological process where your natural jawbone heals and fuses tightly around the titanium implant over several months."
     }
   ]
 }

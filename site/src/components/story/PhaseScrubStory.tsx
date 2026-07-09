@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { m, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { ScrubProgressContext, useScrubProgress } from './ScrollScrubSequence'
 import { useEffectsEnabled } from './useEffectsEnabled'
 
@@ -60,10 +60,10 @@ export function PhaseScrubStory(props: PhaseScrubStoryProps) {
     return (
       <div>
         {props.phases.map((phase, i) => (
-          <section key={i} className="relative min-h-[100dvh] overflow-hidden bg-dark-bg">
+          <section key={i} className="relative min-h-[100dvh] overflow-hidden bg-[#0b1119]">
             <Image src={phase.poster} alt="" aria-hidden fill sizes="100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-dark-bg/40" aria-hidden />
-            <div className="relative z-10 flex min-h-[100dvh] items-center">{phase.content}</div>
+            <div className="absolute inset-0 bg-[#0b1119]/45" aria-hidden />
+            <div className="relative z-10 flex min-h-[100dvh] items-stretch">{phase.content}</div>
           </section>
         ))}
       </div>
@@ -275,7 +275,9 @@ function StoryStage({
       const startTs = performance.now()
       const tick = (now: number) => {
         const t = Math.min(1, (now - startTs) / duration)
-        window.scrollTo(0, startY + (targetY - startY) * ease(t))
+        // behavior:'instant' so the per-frame rAF scroll drives position directly;
+        // a host `scroll-behavior:smooth` otherwise damps it (freeze-then-snap).
+        window.scrollTo({ top: startY + (targetY - startY) * ease(t), behavior: 'instant' })
         if (t < 1 && s.animating) {
           s.raf = requestAnimationFrame(tick)
         } else {
@@ -452,18 +454,25 @@ function StoryStage({
 
   return (
     <ScrubProgressContext.Provider value={scrollYProgress}>
-      <div ref={wrapperRef} style={{ height: `${totalVh}vh` }} className="relative bg-dark-bg">
+      <div ref={wrapperRef} style={{ height: `${totalVh}vh` }} className="relative bg-[#0b1119]">
         <div className="sticky top-0 h-[100dvh] overflow-hidden">
-          {/* Poster of phase 1 behind everything (LCP + pre-video paint) */}
-          <Image
-            src={phases[0].poster}
-            alt=""
-            aria-hidden
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          {/* Cinematic letterbox bars (constant, ink-navy) */}
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[5.5vh] bg-[#0b1119]" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[5.5vh] bg-[#0b1119]" />
+          {/* Poster of phase 1 behind everything (LCP + pre-video paint).
+              Wrapped in a relative-positioned box so next/image `fill` has a
+              valid positioned parent (the sticky container is not accepted). */}
+          <div className="absolute inset-0">
+            <Image
+              src={phases[0].poster}
+              alt=""
+              aria-hidden
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
           {/* Scrub canvas. Never faded: it retains the last transition frame
               (visually identical to the adjacent loop's anchor), so end-of-step
               crossfades reveal the correct scene rather than the base poster —
@@ -530,9 +539,9 @@ function PhaseCopy({
   // content (pointer-events-auto inside), so hide the layer entirely at ~0.
   const visibility = useTransform(opacity, (o) => (o < 0.03 ? 'hidden' : 'visible'))
   return (
-    <m.div style={{ opacity, visibility }} className="pointer-events-none absolute inset-0 z-10">
+    <motion.div style={{ opacity, visibility }} className="pointer-events-none absolute inset-0 z-10">
       {children}
-    </m.div>
+    </motion.div>
   )
 }
 

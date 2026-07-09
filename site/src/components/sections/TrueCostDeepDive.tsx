@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { QuoteAnalysis, QuoteComparison } from "@/lib/types";
-import { analyzeSample, compareQuotes } from "@/lib/dataSource";
+import { useState } from "react";
+import { recordedAnalysis, recordedComparison } from "@/lib/dataSource";
 import { Exhibit } from "@/components/site/Exhibit";
 import { ComparisonTable } from "@/components/ledger/ComparisonTable";
 import { TrueCostDelta } from "@/components/ledger/TrueCostDelta";
@@ -12,27 +11,14 @@ import { CopilotPanel } from "@/components/ledger/CopilotPanel";
  * EXHIBIT D — True-Cost deep-dive. The three fictional Bangkok quotes aligned on
  * normalized procedures (red missing cells), the cheapest-looking quote audited
  * to its true cost, and the consultation copilot ("Prepare for the consultation").
+ *
+ * This is a static exhibit of the canonical case, so it renders from B1's
+ * RECORDED real-Gemini outputs (deterministic, no live calls on page load). The
+ * copilot below still fires a live gemini-pro call when the reader asks for it.
  */
 export function TrueCostDeepDive() {
-  const [comparison, setComparison] = useState<QuoteComparison | null>(null);
-  const [cheapest, setCheapest] = useState<QuoteAnalysis | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      const [a1, a2, a3] = await Promise.all([
-        analyzeSample("s1"),
-        analyzeSample("s2"),
-        analyzeSample("s3"),
-      ]);
-      if (!alive) return;
-      setCheapest(a2);
-      setComparison(await compareQuotes([a1, a2, a3]));
-    })();
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const [comparison] = useState(() => recordedComparison());
+  const [cheapest] = useState(() => recordedAnalysis("s2"));
 
   return (
     <Exhibit

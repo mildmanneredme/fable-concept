@@ -1,20 +1,31 @@
 /**
  * dataSource — the single seam between the UI and its data.
  *
- * INTEGRATION (Agent B3): flip USE_FIXTURES to false to route every call at the
- * real API routes (/api/analyze, /api/compare, /api/copilot, /api/records,
- * /api/benchmarks). The function signatures below are the contract the UI codes
- * against; only the bodies change. When B1's recorded fixtures land at
- * src/data/fixtures/*, either point the imports here at them or just flip the
- * flag. Nothing else in the component tree needs to change.
+ * INTEGRATION (Agent B3): USE_FIXTURES is now false, so every interactive call
+ * routes at the real API routes (/api/analyze, /api/compare, /api/copilot,
+ * /api/records, /api/benchmarks). The fixture branches below are retained only
+ * as an honest offline dev fallback (and are dead while the flag is false).
+ *
+ * Two non-interactive exhibits (Section D's canonical three-quote comparison)
+ * read B1's RECORDED real-Gemini outputs from src/data/fixtures/* via
+ * recordedAnalysis()/recordedComparison() — deterministic, so the page renders
+ * instantly without firing four live Gemini calls on every load. The hero
+ * analyzer, copilot, records bridge and savings estimator all run live.
  */
 import type {
   QuoteAnalysis,
   QuoteComparison,
   ConsultationBrief,
 } from "@/lib/types";
-import type { SavingsBenchmark, Dossier } from "@/lib/uiTypes";
+import type {
+  SavingsBenchmark,
+  SavingsProcedure,
+  Dossier,
+  HomeCountry,
+} from "@/lib/uiTypes";
+import { DOSSIERS } from "@/data/dossiers";
 
+// --- Dev fixtures (offline fallback while USE_FIXTURES=true) ----------------
 import analyzeS1 from "@/data/fixtures-dev/analyze-s1.json";
 import analyzeS2 from "@/data/fixtures-dev/analyze-s2.json";
 import analyzeS3 from "@/data/fixtures-dev/analyze-s3.json";
@@ -22,10 +33,15 @@ import compareFixture from "@/data/fixtures-dev/compare.json";
 import copilotFixture from "@/data/fixtures-dev/copilot.json";
 import { devRecordsLetter } from "@/data/fixtures-dev/records";
 import { devBenchmarks } from "@/data/fixtures-dev/benchmarks";
-import { placeholderDossiers } from "@/data/fixtures-dev/dossiers.placeholder";
 
-/** Flip to false at integration time. */
-export const USE_FIXTURES = true;
+// --- Recorded real-Gemini fixtures (Section D static exhibit) --------------
+import recordedS1 from "@/data/fixtures/analyze-s1.json";
+import recordedS2 from "@/data/fixtures/analyze-s2.json";
+import recordedS3 from "@/data/fixtures/analyze-s3.json";
+import recordedCompare from "@/data/fixtures/compare.json";
+
+/** Flip to true to develop offline against fixtures without a Gemini key. */
+export const USE_FIXTURES = false;
 
 export type SampleId = "s1" | "s2" | "s3";
 
@@ -117,9 +133,10 @@ export async function getConsultationBrief(
 
 // --- Records bridge --------------------------------------------------------
 /**
- * Returns the full GP-ready letter as text. The UI types it in char-by-char to
- * mimic a stream. B3 can swap this for a true SSE/chunked reader without
- * touching the component (it already renders progressively).
+ * Returns the full GP-ready letter as text. The route streams (SSE-style
+ * chunked) real Gemini output; `res.text()` drains the stream to completion,
+ * and the UI types it in char-by-char to render progressively. Swapping to an
+ * incremental reader is possible without touching the component.
  */
 export async function getRecordsLetter(
   sampleId = "thai-discharge-1"
@@ -138,19 +155,152 @@ export async function getRecordsLetter(
 }
 
 // --- Savings benchmark -----------------------------------------------------
+/** Minimal view of GET /api/benchmarks (B1's benchmarksPayload) that we map. */
+interface LiveHomeBand {
+  currency: string;
+  low: number;
+  high: number;
+}
+interface LiveProcedure {
+  key: string;
+  displayName: string;
+  unit: string;
+  bandTHB: { lowTHB: number; highTHB: number };
+  homeBand?: Record<HomeCountry, LiveHomeBand>;
+}
+interface LiveBenchmarksPayload {
+  freshness: { verifiedLabel: string; asOf: string; disclosure: string };
+  procedures: Record<string, LiveProcedure>;
+  flights: Record<HomeCountry, LiveHomeBand>;
+  hotelPerNightTHB: { lowTHB: number; highTHB: number };
+  fx: Record<HomeCountry, { currency: string; thbPerUnit: number }>;
+  tripShapes: Record<string, { typicalUnits: number; nightsPerTrip: number; trips: number; followUpVisits: number }>;
+}
+
+const COUNTRIES: HomeCountry[] = ["US", "UK", "AU"];
+const FX_SYMBOL: Record<HomeCountry, string> = { US: "$", UK: "£", AU: "A$" };
+
+/**
+ * Map B1's canonical benchmark payload (home bands in home currency, THB Bangkok
+ * bands) into the SavingsBenchmark the calculator consumes (all THB, converted
+ * to the home currency at display via fx). A synthesized "two implants + crowns"
+ * row leads, matching the site's upper-molar case narrative, then the single-unit
+ * estimator-eligible procedures.
+ */
+function mapBenchmarks(p: LiveBenchmarksPayload): SavingsBenchmark {
+  const fx = Object.fromEntries(
+    COUNTRIES.map((c) => [c, { code: p.fx[c].currency, symbol: FX_SYMBOL[c], thbPerUnit: p.fx[c].thbPerUnit }])
+  ) as SavingsBenchmark["fx"];
+
+  const homeTHB = (proc: LiveProcedure, units: number) =>
+    Object.fromEntries(
+      COUNTRIES.map((c) => {
+        const hb = proc.homeBand?.[c];
+        const thb = hb
+          ? { low: Math.round(hb.low * p.fx[c].thbPerUnit * units), high: Math.round(hb.high * p.fx[c].thbPerUnit * units) }
+          : { low: proc.bandTHB.lowTHB * units, high: proc.bandTHB.highTHB * units };
+        return [c, thb];
+      })
+    ) as Record<HomeCountry, { low: number; high: number }>;
+
+  const procedures: SavingsProcedure[] = [];
+  const implant = p.procedures.implant_crown;
+  if (implant) {
+    procedures.push({
+      key: "two_implant_crown",
+      name: "Two implants + crowns (upper molars)",
+      thailandTHB: { low: implant.bandTHB.lowTHB * 2, high: implant.bandTHB.highTHB * 2 },
+      homeTHB: homeTHB(implant, 2),
+    });
+  }
+  for (const proc of Object.values(p.procedures)) {
+    if (!proc.homeBand || !p.tripShapes[proc.key]) continue;
+    procedures.push({
+      key: proc.key,
+      name: proc.displayName,
+      thailandTHB: { low: proc.bandTHB.lowTHB, high: proc.bandTHB.highTHB },
+      homeTHB: homeTHB(proc, 1),
+    });
+  }
+
+  const travelTHB = Object.fromEntries(
+    COUNTRIES.map((c) => [c, {
+      flightsLow: Math.round(p.flights[c].low * p.fx[c].thbPerUnit),
+      flightsHigh: Math.round(p.flights[c].high * p.fx[c].thbPerUnit),
+    }])
+  ) as SavingsBenchmark["travelTHB"];
+
+  return {
+    freshnessLabel: p.freshness.verifiedLabel,
+    fxNote: `Indicative FX, ${p.freshness.asOf}. For planning, not for payment.`,
+    fx,
+    procedures: procedures.length ? procedures : devBenchmarks.procedures,
+    travelTHB,
+    stayTHB: {
+      hotelPerNightLow: p.hotelPerNightTHB.lowTHB,
+      hotelPerNightHigh: p.hotelPerNightTHB.highTHB,
+      nightsLow: 5,
+      nightsHigh: 10,
+    },
+    hiddenVisitsTHB: {
+      low: 2500,
+      high: 12000,
+      note: "The follow-up visits, medications and one contingency day nobody quotes for.",
+    },
+  };
+}
+
 export async function getBenchmarks(): Promise<SavingsBenchmark> {
   if (USE_FIXTURES) return devBenchmarks;
   try {
     const res = await fetch("/api/benchmarks");
     if (!res.ok) throw new Error(String(res.status));
-    // NOTE: map B1's benchmark shape → SavingsBenchmark here at integration.
-    return (await res.json()) as SavingsBenchmark;
+    return mapBenchmarks((await res.json()) as LiveBenchmarksPayload);
   } catch {
     return devBenchmarks; // honest local fallback
   }
 }
 
 // --- Dossiers (static; served from bundle either way) ----------------------
+const MATERIAL_LABEL: Record<string, string> = {
+  implant_system: "Implant system",
+  crown_material: "Crown",
+  graft_material: "Graft",
+  sterilization: "Sterilization",
+  imaging: "Imaging",
+};
+
+/** Map B1's rich src/data/dossiers.ts records into the UI's Dossier shape. */
 export function getDossiers(): Dossier[] {
-  return placeholderDossiers;
+  return DOSSIERS.map((d) => ({
+    id: d.id,
+    clinicName: d.clinicName,
+    city: d.area,
+    image: null,
+    imageAlt: `${d.clinicName} — fictional sample clinic for demonstration.`,
+    freshnessBadge: d.freshness[0]?.label ?? "SAMPLE DOSSIER",
+    materials: d.materials.map((m) => ({
+      label: MATERIAL_LABEL[m.category] ?? m.category,
+      value: m.name,
+    })),
+    verified: d.verification.map((v) => v.label),
+    notVerified: d.notVerified,
+  }));
+}
+
+// --- Recorded exhibit data (Section D — canonical, deterministic) ----------
+const recordedAnalyses: Record<SampleId, QuoteAnalysis> = {
+  s1: recordedS1 as unknown as QuoteAnalysis,
+  s2: recordedS2 as unknown as QuoteAnalysis,
+  s3: recordedS3 as unknown as QuoteAnalysis,
+};
+
+/** A recorded real-Gemini analysis for the static true-cost exhibit. */
+export function recordedAnalysis(id: SampleId): QuoteAnalysis {
+  return recordedAnalyses[id];
+}
+
+/** The recorded three-quote comparison for the static true-cost exhibit. */
+export function recordedComparison(): QuoteComparison {
+  return recordedCompare as unknown as QuoteComparison;
 }

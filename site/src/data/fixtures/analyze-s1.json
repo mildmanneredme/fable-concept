@@ -70,69 +70,69 @@
   "quotedTotalTHB": 159700,
   "warrantyTerms": "5-year written warranty on implant fixtures and crowns. Covers failure of osseointegration and material defects. Excludes smoking-related failure and missed maintenance visits.",
   "statedInclusions": [
+    "Local anaesthesia",
     "Amoxicillin 500mg course, analgesics, chlorhexidine rinse",
-    "Post-operative follow-up visits (suture removal, healing checks, crown fit)",
-    "Local anaesthesia"
+    "Post-operative follow-up visits"
   ],
   "checklist": [
     {
       "item": "Implant system named in writing",
       "status": "specified",
-      "note": "Straumann BLX, Roxolid SLActive is specified.",
+      "note": "Straumann BLX, Roxolid SLActive is clearly specified.",
       "severity": "high"
     },
     {
       "item": "Crown material named",
       "status": "specified",
-      "note": "Monolithic zirconia is specified.",
+      "note": "Monolithic zirconia is specified for the crowns.",
       "severity": "high"
     },
     {
       "item": "Bone graft included and priced",
       "status": "specified",
-      "note": "Bio-Oss xenograft is priced at 12,000 THB per site.",
+      "note": "Bio-Oss xenograft is specified and priced at 12,000 THB per site.",
       "severity": "high"
     },
     {
       "item": "Medications included (antibiotics + pain relief)",
       "status": "specified",
-      "note": "Medications are listed and priced at 1,200 THB.",
+      "note": "Amoxicillin, analgesics, and chlorhexidine rinse are listed and priced.",
       "severity": "high"
     },
     {
       "item": "Diagnostic imaging included (CBCT / panoramic)",
       "status": "specified",
-      "note": "CBCT (3D) & panoramic X-ray is priced at 4,500 THB.",
+      "note": "CBCT (3D) & panoramic X-ray are specified and priced at 4,500 THB.",
       "severity": "high"
     },
     {
       "item": "Number of follow-up visits stated",
       "status": "specified",
-      "note": "4 post-operative follow-up visits are explicitly included.",
+      "note": "Stated that 4 post-operative follow-up visits are included.",
       "severity": "high"
     },
     {
       "item": "Revision / complication policy in writing",
       "status": "specified",
-      "note": "Replacement fixture, surgery, and crown remake are provided at no charge.",
+      "note": "Replacement fixture, surgery, and crown remakes are provided at no charge.",
       "severity": "high"
     },
     {
       "item": "Warranty terms in writing (duration + what is covered)",
       "status": "specified",
-      "note": "5-year warranty on implants and crowns with clear scope and exclusions.",
+      "note": "5-year written warranty on implant fixtures and crowns with clear exclusions.",
       "severity": "high"
     },
     {
       "item": "Sedation / hospital overage terms stated",
       "status": "vague",
-      "note": "Optional IV sedation is priced at 8,000 THB, but overage terms are not specified.",
+      "note": "Optional IV sedation is priced at 8,000 THB, but overage terms are not stated.",
       "severity": "medium"
     },
     {
       "item": "Stated policy if a crown or implant fails after month 4",
-      "status": "vague",
-      "note": "Complications reviewed by video, but travel costs or local repairs are not addressed.",
+      "status": "specified",
+      "note": "Complications can be reviewed at the clinic or remotely by video.",
       "severity": "high"
     }
   ],
@@ -151,5 +151,5 @@
       "procedureKey": "implant_crown"
     }
   },
-  "confidenceNote": "The document is highly legible and structured, allowing for precise extraction of all line items and policies."
+  "confidenceNote": "Extremely high confidence. The document is clear, legible, and all values are explicitly stated."
 }
