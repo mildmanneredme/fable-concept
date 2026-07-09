@@ -50,5 +50,480 @@
     },
     "estimatedCostUSD": 0.6,
     "outputPath": "assets/videos/bar.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:48:26.870Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A single crisp paper document resting on a worn oak kitchen table at dawn, steam rising from a ceramic mug beside it, soft suburban window light from the left, muted blue-grey morning gloom with the ivory paper glowing as the brightest element, shallow depth of field, quiet heavy mood. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/story/still-1.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:49:47.505Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "Steam rises and curls steadily from the coffee mug, the dawn light through the window slowly brightens and shifts, subtle shadows of tree branches sway gently outside the window, the paper and table remain perfectly still, camera locked, no camera movement. Cinematic, gentle continuous ambient motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/still-1.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/loop-1.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:49:49.156Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The scene transforms smoothly and elegantly from the dim kitchen into a wide golden dawn view of Bangkok across the Chao Phraya river: the window light blooms and floods the frame, the kitchen dissolves into warm haze, and glass towers with a gleaming modern hospital catching first light emerge along the river with long-tail boats gliding on shimmering water, warm golden atmosphere, identical warm editorial palette with ivory and ink-navy tones, light flowing and reorganizing itself, continuous graceful morph, very slow gentle camera, no cuts, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/still-1.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/trans-1-2.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:12.978Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 55,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-1.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:14.666Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 71,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-2.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:16.553Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 98,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-3.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:19.019Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 170,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-4.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:22.212Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 235,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-5.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:24.115Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 91,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-6.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:25.696Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 56,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-7.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:50:34.499Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 782,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/audio/vo-full.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:51:20.327Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A person seen from behind standing at a rain-flecked window in a modest living room, holding a paper document loosely at their side, grey morning light, muted navy and grey palette with one warm interior lamp glow, contemplative stillness. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/film/still-f2.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:51:20.688Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A pristine modern dental treatment room with warm oak cabinetry and ivory walls, morning light through tall windows, a white orchid on the counter, immaculate and calm, no people. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/site/dossier-1.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:52:16.219Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "Steam rises and curls steadily from the coffee mug, subtle shadows of tree branches sway gently outside the window, fine dust motes drift in the air. The overall brightness and dim blue-grey dawn lighting remain completely constant from first frame to last frame, no change in exposure or time of day, the paper and table remain perfectly still, camera locked, no camera movement. Cinematic, gentle continuous ambient motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/still-1.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/loop-1.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:52:23.570Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The dim kitchen dissolves smoothly and elegantly into a wide panoramic view of Bangkok at golden dawn seen from across the Chao Phraya river. The transformation progresses steadily through the whole clip: window light blooms, the kitchen melts into warm amber haze, and by the final frame the kitchen and every object in it have completely vanished, replaced by a wide serene riverscape with glass towers catching low warm sunlight, a gentle river with one long-tail boat, soft golden haze over the water. The final frame contains absolutely no signage, no billboards, no legible writing on any building, no boats with text, and no objects from the kitchen. Warm amber and ivory dawn palette throughout, light flowing and reorganizing itself, continuous graceful morph, very slow gentle camera, no cuts, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/still-1.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/trans-1-2.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:53:05.318Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A serene modern hospital corridor in warm wood and ivory tones, sunlight pooling on a polished floor, a nurse in soft focus walking away in the far distance, immaculate and calm. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/film/still-f4.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:53:09.185Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A boutique dental studio reception with a terrazzo floor, brass details and deep green tropical plants, soft afternoon light, minimalist Thai-modern architecture, no people. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/site/dossier-2.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:54:41.763Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "Extreme macro of a fountain pen nib about to draw across heavy cream paper, deep jade green ink glistening on the nib, warm desk lamp light, very shallow depth of field. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/film/still-f6.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:54:54.808Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A dental clinic waiting lounge with a wide window overlooking the Chao Phraya river in Bangkok, teak furniture, ivory linen curtains moving slightly in the breeze, golden afternoon light, no people. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/site/dossier-3.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:55:52.462Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "Remove the faint translucent window-frame reflection overlay from the upper left area, and remove the ghostly translucent paper and cup shapes floating on the water surface in the middle of the river. Keep absolutely everything else identical: the same golden dawn sky, sun position, city skyline, tower, boats, water reflections, warm amber haze, composition and grade. Photorealistic cleanup only.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/story/anchor-2-clean.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:56:33.618Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A silver-haired woman in her sixties laughing freely on a Bangkok rooftop terrace at dusk, warm city bokeh lights behind her, natural linen clothing, dignified and joyful, editorial portrait from a respectful medium distance. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/film/still-f8.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:56:41.464Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "A pair of hands holding a neatly organized linen document folder with medical papers, soft warm home light, wooden table, calm domestic scene. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/site/aftercare.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:57:22.641Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The long-tail boats glide slowly across the river, water shimmers with golden reflections, thin morning mist drifts over the water surface. The overall golden dawn lighting and exposure remain completely constant from first frame to last frame, no change in time of day, camera locked, no camera movement. Cinematic, gentle continuous ambient motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/anchor-2-clean.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/loop-2.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:57:27.380Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The golden river scene dissolves smoothly and elegantly into the interior of a glossy marble concierge lobby: the water becomes a polished reflective black marble floor, the sky becomes a dark elegant ceiling with warm spotlights, and a long reflective black desk emerges with a fan of colorful glossy brochures spread across it, dramatic warm side-light casting long shadows, seductive but cold atmosphere. By the final frame the river and boats have completely vanished. The brochures show only abstract colorful cover designs with absolutely no legible text, no letters, no numbers anywhere, no signage, no logos. Continuous graceful morph, light flowing and reorganizing itself, very slow gentle camera, no cuts, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/anchor-2-clean.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/trans-2-3.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:57:53.259Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The person stands almost still, breathing gently, rain streaks slowly down the window glass, the trees outside sway very subtly, warm lamp light flickers imperceptibly. Overall exposure constant, camera locked. Cinematic, very slow and subtle motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/film/still-f2.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/film/clip-f2.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:57:54.486Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The nurse walks slowly away down the corridor, dust motes drift in the pooling sunlight, everything else remains still. Overall exposure constant, camera locked. Cinematic, very slow and subtle motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/film/still-f4.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/film/clip-f4.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:57:59.698Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The woman laughs warmly and naturally, her hair moves gently in the evening breeze, city bokeh lights shimmer softly behind her, candle flames flicker. Overall exposure constant, camera locked. Cinematic, gentle joyful natural motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/film/still-f8.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/film/clip-f8.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:58:00.641Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The fountain pen glides forward drawing a smooth firm line of deep jade green ink across the cream paper, the ink glistens wet as it flows, very shallow depth of field stays fixed. Camera locked. Cinematic, slow deliberate elegant motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/film/still-f6.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/film/clip-f6.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:58:23.050Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "An organized writer's desk with an open linen-bound dossier, reading glasses, a cup of tea, warm lamp light, an ink-navy notebook, a sense of quiet integrity, no people. Warm editorial documentary photography, medium-format film grain, calm and dignified, wide shot, subject centered, cinematic 16:9 composition. Strictly no legible text, numbers, letters, or logos anywhere in the image.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/site/founder.png"
+  },
+  {
+    "timestamp": "2026-07-09T19:00:48.708Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "Remove all text, letters, numbers and pseudo-text glyphs everywhere in this image: the framed poster on the left wall becomes a purely abstract ink-navy map artwork with no writing, and every brochure cover shows only bold abstract colorful geometric designs with no letters or words at all. Keep absolutely everything else identical: the same glossy black marble floor, white marble walls, warm spotlights, dark ceiling, table with brochure stacks, composition, reflections and grade. Photorealistic cleanup only.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/story/anchor-3-clean.png"
+  },
+  {
+    "timestamp": "2026-07-09T19:02:14.321Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The warm ceiling spotlights glimmer and shift subtly in the polished black marble floor reflections, shadows breathe very slowly along the marble walls, everything else remains perfectly still. Overall exposure constant, camera locked. Cinematic, very slow and subtle motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/anchor-3-clean.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/loop-3.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T19:02:21.812Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The glossy marble lobby dissolves smoothly and elegantly into a calm honest study: the black marble floor becomes warm oak floorboards, the marble walls melt into soft ivory plaster and a tall window overlooking a hazy golden Bangkok skyline at dawn, the brochure table transforms into a warm wooden desk holding one open linen-bound dossier with a jade green ribbon bookmark, a small cup of tea steaming beside it, warm ivory morning light filling the room. By the final frame the lobby has completely vanished. The dossier pages contain only abstract soft shapes with absolutely no legible text, no letters, no numbers, no logos anywhere. Continuous graceful morph, light flowing and reorganizing itself, very slow gentle camera, no cuts, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/anchor-3-clean.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/trans-3-4.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T19:03:00.850Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "The fountain pen draws one single straight confident horizontal line of deep jade green ink across the cream paper from left to right, the line is smooth, thin and elegant like a signature underline, the ink glistens as it flows evenly, no drips, no blobs, no splatter. Very shallow depth of field stays fixed, camera locked. Cinematic, slow deliberate elegant motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/film/still-f6.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/film/clip-f6.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T19:06:32.731Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "Make the open book's pages softly blank cream paper with no writing, no letters, no lines of text — just subtle paper grain and gentle page curvature. Remove any tiny text or signs from the distant city buildings outside the window. Keep absolutely everything else identical: the same warm golden window light, Bangkok skyline, sheer curtains, jade green ribbon bookmark, steaming white tea cup, wooden desk, marble wall, composition, reflections and grade. Photorealistic cleanup only.",
+      "aspect_ratio": "16:9",
+      "quality": "high",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.128,
+    "outputPath": "assets/raw/story/anchor-4-clean.png"
+  },
+  {
+    "timestamp": "2026-07-09T19:08:03.996Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "Steam rises and curls gently from the white tea cup, the sheer curtains breathe very softly in a light breeze, the top page of the open book lifts and settles almost imperceptibly, warm light shimmers subtly on the marble wall. Overall warm golden exposure remains completely constant, camera locked, no camera movement. Cinematic, very slow and subtle ambient motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/anchor-4-clean.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/loop-4.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T19:09:46.514Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "Steam rises and curls gently from the white tea cup, the sheer curtains breathe very softly in a light breeze, warm light shimmers subtly on the marble wall and the wooden desk. The open book remains completely still, its pages do not move, do not turn and do not lift, staying blank cream paper throughout. Overall warm golden exposure remains completely constant, camera locked, no camera movement. Cinematic, very slow and subtle ambient motion, no on-screen text, captions or subtitles.",
+      "duration": 5,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/story/anchor-4-clean.png"
+    },
+    "estimatedCostUSD": 0.3,
+    "outputPath": "assets/raw/story/loop-4.mp4"
   }
 ]

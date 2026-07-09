@@ -30,19 +30,35 @@ export async function toRemote(pathOrUrl) {
   return uploadFile(pathOrUrl);
 }
 
-// Create a prediction for owner/name and wait for completion.
+// fetch with retry for transient network blips (long overnight runs hit these).
+async function fetchRetry(url, opts, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      return await fetch(url, opts);
+    } catch (e) {
+      if (i === tries - 1) throw e;
+      const delay = 1500 * 2 ** i;
+      process.stdout.write(`  [replicate] fetch retry ${i + 1} (${e.cause?.code ?? e.message}), waiting ${delay}ms\n`);
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+}
+
+// Create a prediction for owner/name and poll for completion.
+// NOTE: no `Prefer: wait` — held connections get reset on this network; create + poll is robust.
 export async function runModel(modelId, input) {
-  const res = await fetch(`${API}/models/${modelId}/predictions`, {
+  const res = await fetchRetry(`${API}/models/${modelId}/predictions`, {
     method: "POST",
-    headers: { ...auth(), "Content-Type": "application/json", Prefer: "wait" },
+    headers: { ...auth(), "Content-Type": "application/json" },
     body: JSON.stringify({ input }),
   });
   if (!res.ok) throw new Error(`Replicate create failed ${res.status}: ${await res.text()}`);
 
   let prediction = await res.json();
+  process.stdout.write(`  [replicate] prediction ${prediction.id}\n`);
   while (!TERMINAL.has(prediction.status)) {
-    await new Promise((r) => setTimeout(r, 2500));
-    const poll = await fetch(`${API}/predictions/${prediction.id}`, { headers: auth() });
+    await new Promise((r) => setTimeout(r, 3000));
+    const poll = await fetchRetry(`${API}/predictions/${prediction.id}`, { headers: auth() });
     if (!poll.ok) throw new Error(`Replicate poll failed ${poll.status}: ${await poll.text()}`);
     prediction = await poll.json();
     process.stdout.write(`  [replicate] status: ${prediction.status}          \r`);
@@ -70,7 +86,7 @@ export function outputUrls(output) {
 // Download a URL to destPath atomically (tmp then rename). Returns byte size.
 export async function downloadTo(url, destPath) {
   await fs.mkdir(path.dirname(destPath), { recursive: true });
-  const res = await fetch(url);
+  const res = await fetchRetry(url);
   if (!res.ok) throw new Error(`Download failed ${res.status} for ${url}`);
   const buf = Buffer.from(await res.arrayBuffer());
   const tmp = `${destPath}.tmp-${process.pid}`;

@@ -4,7 +4,7 @@
 //   node scripts/generate-image.mjs "<prompt>" <output-path> [--aspect 16:9|1:1|9:16] [--quality low|medium|high] [--dry-run]
 import { requireEnv } from "./lib/env.mjs";
 import { parseArgs } from "./lib/args.mjs";
-import { runModel, outputUrls, downloadTo } from "./lib/replicate.mjs";
+import { runModel, outputUrls, downloadTo, toRemote } from "./lib/replicate.mjs";
 import { assertWithinBudget, logCost } from "./lib/costlog.mjs";
 
 // Per-output-image price by `quality` tier, scraped from replicate.com/openai/gpt-image-2 (billingConfig).
@@ -40,6 +40,8 @@ async function main() {
     output_format,
     number_of_images: 1,
   };
+  // --input <path-or-url>: img2img / edit mode (subject or frame reference)
+  if (flags.input) input.input_images = [await toRemote(flags.input)];
 
   const estimatedCostUSD = IMAGE_PRICE_USD[quality] ?? IMAGE_PRICE_USD.auto;
 
