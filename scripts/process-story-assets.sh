@@ -5,6 +5,7 @@
 #   trans:   50 AVIF scrub frames (desktop 1920w, mobile 960w)
 # Usage: scripts/process-story-assets.sh
 set -e
+setopt null_glob
 cd "$(dirname "$0")/.."
 
 RAW=assets/raw/story
@@ -31,9 +32,11 @@ for n in 1 2 3; do
   for size in desktop mobile; do
     [[ $size == desktop ]] && { w=1920; crf=40; } || { w=960; crf=46; }
     dir=$OUT/trans-$n/$size
-    mkdir -p $dir && rm -f $dir/frame_*.avif
+    mkdir -p $dir && rm -f $dir/frame_*.avif $dir/frame_*.png
     echo "== trans-$n $size"
-    ffmpeg -y -v error -i $in -vf "fps=10,scale=$w:-2" -c:v libaom-av1 -crf $crf -b:v 0 -cpu-used 6 $dir/frame_%03d.avif
+    # image2 can't mux AVIF sequences: extract PNGs, then convert each (parallel)
+    ffmpeg -y -v error -i $in -vf "fps=10,scale=$w:-2" $dir/frame_%03d.png
+    ls $dir/frame_*.png | xargs -P 6 -I{} sh -c 'f="{}"; ffmpeg -y -v error -i "$f" -c:v libaom-av1 -crf '"$crf"' -b:v 0 -still-picture 1 -cpu-used 6 "${f%.png}.avif" && rm "$f"'
   done
 done
 
