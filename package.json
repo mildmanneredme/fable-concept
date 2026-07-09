@@ -1,5 +1,22 @@
 {
+  "name": "fable-concept",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "site",
+    "video"
+  ],
+  "scripts": {
+    "generate:image": "node scripts/generate-image.mjs",
+    "generate:video": "node scripts/generate-video.mjs",
+    "upscale:video": "node scripts/upscale-video.mjs",
+    "generate:voiceover": "node scripts/generate-voiceover.mjs",
+    "site:dev": "npm run dev --workspace site",
+    "site:build": "npm run build --workspace site",
+    "video:studio": "npm run studio --workspace video",
+    "video:compositions": "npm run compositions --workspace video"
+  },
   "dependencies": {
-    "remotion": "^4.0.487"
+    "dotenv": "^17.2.3"
   }
 }

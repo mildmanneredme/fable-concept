@@ -1,0 +1,54 @@
+[
+  {
+    "timestamp": "2026-07-09T18:23:06.656Z",
+    "tool": "generate-image",
+    "model": "openai/gpt-image-2",
+    "params": {
+      "prompt": "a red circle on white background",
+      "aspect_ratio": "1:1",
+      "quality": "low",
+      "output_format": "png"
+    },
+    "estimatedCostUSD": 0.012,
+    "outputPath": "assets/raw/test.png"
+  },
+  {
+    "timestamp": "2026-07-09T18:23:15.974Z",
+    "tool": "generate-voiceover",
+    "model": "eleven_multilingual_v2",
+    "params": {
+      "voiceId": "Vep2NNp1Jn5laKvAJJc7",
+      "chars": 21,
+      "output_format": "mp3_44100_128"
+    },
+    "estimatedCostUSD": 0,
+    "outputPath": "assets/raw/test.mp3"
+  },
+  {
+    "timestamp": "2026-07-09T18:23:51.075Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "a red circle spinning on white",
+      "duration": 5,
+      "resolution": "480p",
+      "aspect_ratio": "16:9"
+    },
+    "estimatedCostUSD": 0.075,
+    "outputPath": "assets/videos/foo.mp4"
+  },
+  {
+    "timestamp": "2026-07-09T18:24:53.767Z",
+    "tool": "generate-video",
+    "model": "bytedance/seedance-1-pro-fast",
+    "params": {
+      "prompt": "camera pushes in",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "image": "assets/raw/test.png"
+    },
+    "estimatedCostUSD": 0.6,
+    "outputPath": "assets/videos/bar.mp4"
+  }
+]
