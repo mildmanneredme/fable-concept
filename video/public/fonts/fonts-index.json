@@ -1,0 +1,79 @@
+[
+  {
+    "family": "Fraunces",
+    "style": "italic",
+    "weight": "400",
+    "file": "Fraunces-italic-400.ttf",
+    "bytes": 85028
+  },
+  {
+    "family": "Fraunces",
+    "style": "italic",
+    "weight": "500",
+    "file": "Fraunces-italic-500.ttf",
+    "bytes": 85108
+  },
+  {
+    "family": "Fraunces",
+    "style": "normal",
+    "weight": "400",
+    "file": "Fraunces-normal-400.ttf",
+    "bytes": 71580
+  },
+  {
+    "family": "Fraunces",
+    "style": "normal",
+    "weight": "500",
+    "file": "Fraunces-normal-500.ttf",
+    "bytes": 71596
+  },
+  {
+    "family": "Fraunces",
+    "style": "normal",
+    "weight": "600",
+    "file": "Fraunces-normal-600.ttf",
+    "bytes": 71632
+  },
+  {
+    "family": "Public Sans",
+    "style": "normal",
+    "weight": "400",
+    "file": "PublicSans-normal-400.ttf",
+    "bytes": 56172
+  },
+  {
+    "family": "Public Sans",
+    "style": "normal",
+    "weight": "500",
+    "file": "PublicSans-normal-500.ttf",
+    "bytes": 56164
+  },
+  {
+    "family": "Public Sans",
+    "style": "normal",
+    "weight": "600",
+    "file": "PublicSans-normal-600.ttf",
+    "bytes": 56244
+  },
+  {
+    "family": "IBM Plex Mono",
+    "style": "normal",
+    "weight": "400",
+    "file": "IBMPlexMono-normal-400.ttf",
+    "bytes": 128812
+  },
+  {
+    "family": "IBM Plex Mono",
+    "style": "normal",
+    "weight": "500",
+    "file": "IBMPlexMono-normal-500.ttf",
+    "bytes": 129916
+  },
+  {
+    "family": "IBM Plex Mono",
+    "style": "normal",
+    "weight": "600",
+    "file": "IBMPlexMono-normal-600.ttf",
+    "bytes": 133444
+  }
+]

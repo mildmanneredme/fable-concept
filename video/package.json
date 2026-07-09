@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts Placeholder out/placeholder.mp4",
+    "build:manifest": "node scripts/build-manifest.mjs",
+    "render": "remotion render src/index.ts LaunchFilm ../assets/videos/patientside-launch-film.mp4 --codec=h264 --crf=18 --props={\"bed\":false}",
     "compositions": "remotion compositions src/index.ts"
   },
   "dependencies": {

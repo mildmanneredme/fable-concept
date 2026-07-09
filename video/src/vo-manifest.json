@@ -1,0 +1,202 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 2135,
+  "totalSec": 71.17,
+  "letterbox": {
+    "aspect": 2.35,
+    "barColor": "#0F1F33"
+  },
+  "scenes": [
+    {
+      "id": "s1_coldopen",
+      "index": 0,
+      "clip": null,
+      "transition": "fade",
+      "overlapIn": 12,
+      "from": 0,
+      "durationInFrames": 207,
+      "vo": {
+        "index": 1,
+        "file": "vo-1.mp3",
+        "startFrame": 36,
+        "startLocal": 36,
+        "durationInFrames": 99,
+        "durationSec": 3.297
+      },
+      "beats": {
+        "numberLand": 97
+      }
+    },
+    {
+      "id": "s2_kitchen",
+      "index": 1,
+      "clip": "loop-1.mp4",
+      "transition": "dissolve",
+      "overlapIn": 12,
+      "from": 195,
+      "durationInFrames": 180,
+      "vo": {
+        "index": 2,
+        "file": "vo-2.mp3",
+        "startFrame": 204,
+        "startLocal": 9,
+        "durationInFrames": 141,
+        "durationSec": 4.69
+      },
+      "beats": {}
+    },
+    {
+      "id": "s3_bangkok",
+      "index": 2,
+      "clip": "loop-2.mp4",
+      "transition": "dissolve",
+      "overlapIn": 12,
+      "from": 363,
+      "durationInFrames": 247,
+      "vo": {
+        "index": 3,
+        "file": "vo-3.mp3",
+        "startFrame": 381,
+        "startLocal": 18,
+        "durationInFrames": 202,
+        "durationSec": 6.734
+      },
+      "beats": {
+        "stat1": 60,
+        "stat2": 144
+      }
+    },
+    {
+      "id": "s4_conflict",
+      "index": 3,
+      "clip": "loop-3.mp4",
+      "transition": "dissolve",
+      "overlapIn": 12,
+      "from": 598,
+      "durationInFrames": 425,
+      "vo": {
+        "index": 4,
+        "file": "vo-4.mp3",
+        "startFrame": 613,
+        "startLocal": 15,
+        "durationInFrames": 383,
+        "durationSec": 12.771
+      },
+      "beats": {
+        "diagramCut": 120,
+        "nodeHospital": 123,
+        "nodeAdvisor": 147,
+        "nodeAdvice": 171,
+        "arrowsThicken": 213,
+        "stampPct": 261,
+        "inventoryLabel": 366
+      }
+    },
+    {
+      "id": "s5_product",
+      "index": 4,
+      "clip": null,
+      "transition": "cut",
+      "overlapIn": 0,
+      "from": 1023,
+      "durationInFrames": 640,
+      "vo": {
+        "index": 5,
+        "file": "vo-5.mp3",
+        "startFrame": 1041,
+        "startLocal": 18,
+        "durationInFrames": 587,
+        "durationSec": 19.551
+      },
+      "beats": {
+        "cardSlide": 96,
+        "rowsExtract": 174,
+        "ringsDraw": 213,
+        "stamp1": 275,
+        "stamp2": 335,
+        "stamp3": 407,
+        "deltaStart": 510,
+        "deltaLand": 549,
+        "grid": 575
+      }
+    },
+    {
+      "id": "s6_pledge",
+      "index": 5,
+      "clip": "loop-4.mp4",
+      "transition": "dissolve",
+      "overlapIn": 12,
+      "from": 1651,
+      "durationInFrames": 269,
+      "vo": {
+        "index": 6,
+        "file": "vo-6.mp3",
+        "startFrame": 1669,
+        "startLocal": 18,
+        "durationInFrames": 217,
+        "durationSec": 7.245
+      },
+      "beats": {
+        "underline": 140
+      }
+    },
+    {
+      "id": "s7_endcard",
+      "index": 6,
+      "clip": "clip-f8.mp4",
+      "transition": "dissolve",
+      "overlapIn": 12,
+      "from": 1908,
+      "durationInFrames": 227,
+      "vo": {
+        "index": 7,
+        "file": "vo-7.mp3",
+        "startFrame": 1959,
+        "startLocal": 51,
+        "durationInFrames": 116,
+        "durationSec": 3.855
+      },
+      "beats": {
+        "cardIn": 42,
+        "wordmark": 57
+      }
+    }
+  ],
+  "qc": {
+    "voGaps": [
+      {
+        "between": "s1_coldopen->s2_kitchen",
+        "frames": 69,
+        "sec": 2.3
+      },
+      {
+        "between": "s2_kitchen->s3_bangkok",
+        "frames": 36,
+        "sec": 1.2
+      },
+      {
+        "between": "s3_bangkok->s4_conflict",
+        "frames": 30,
+        "sec": 1
+      },
+      {
+        "between": "s4_conflict->s5_product",
+        "frames": 45,
+        "sec": 1.5
+      },
+      {
+        "between": "s5_product->s6_pledge",
+        "frames": 41,
+        "sec": 1.37
+      },
+      {
+        "between": "s6_pledge->s7_endcard",
+        "frames": 73,
+        "sec": 2.43
+      }
+    ]
+  },
+  "generatedAt": "2026-07-09T19:20:23.715Z"
+}
