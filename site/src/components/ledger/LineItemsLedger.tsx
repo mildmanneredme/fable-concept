@@ -26,8 +26,9 @@ const CATEGORY_LABEL: Partial<Record<QuoteLineItem["category"], string>> = {
 };
 
 /**
- * The extracted line items, populated row by row as the "extraction streams in".
- * Mono figures, right-aligned tabular prices, hairline rules — a typeset ledger.
+ * The extracted line items as a borderless table in a card: gray column
+ * headers, hairline row dividers, tabular numerals. Rows stream in as the
+ * extraction reveals.
  */
 export function LineItemsLedger({
   items,
@@ -40,8 +41,8 @@ export function LineItemsLedger({
   const shown = items.slice(0, Math.max(0, revealRows));
 
   return (
-    <div className="table-scroll" role="region" aria-label="Extracted line items">
-      <table className="ledger-table">
+    <div className="table-wrap" role="region" aria-label="Extracted line items">
+      <table className="a-table">
         <thead>
           <tr>
             <th scope="col">Item</th>
@@ -50,45 +51,45 @@ export function LineItemsLedger({
           </tr>
         </thead>
         <tbody>
-          {shown.map((item, i) => (
-            <motion.tr
-              key={`${item.category}-${i}`}
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={reduce ? { duration: 0 } : { duration: 0.24, ease: "easeOut" }}
-            >
-              <td>
-                <span style={{ color: "var(--ink)" }}>{item.description}</span>
-                {(() => {
-                  const flagged = !item.brandOrMaterial && MATERIAL_BEARING.has(item.category);
-                  const label = item.brandOrMaterial
-                    ? item.brandOrMaterial
-                    : flagged
-                      ? "brand / material not stated"
-                      : CATEGORY_LABEL[item.category] ?? null;
-                  if (!label) return null;
-                  return (
+          {shown.map((item, i) => {
+            const flagged = !item.brandOrMaterial && MATERIAL_BEARING.has(item.category);
+            const label = item.brandOrMaterial
+              ? item.brandOrMaterial
+              : flagged
+                ? "brand / material not stated"
+                : CATEGORY_LABEL[item.category] ?? null;
+            return (
+              <motion.tr
+                key={`${item.category}-${i}`}
+                initial={reduce ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.2, ease: "easeOut" }}
+              >
+                <td>
+                  <span style={{ color: "var(--ink)", fontWeight: 500 }}>{item.description}</span>
+                  {label && (
                     <span
                       style={{
                         display: "block",
-                        color: flagged ? "var(--flag)" : "var(--ink-faint)",
-                        fontSize: "0.6875rem",
+                        color: flagged ? "var(--bad)" : "var(--ink-tertiary)",
+                        fontSize: "0.75rem",
                         marginTop: "0.2rem",
+                        fontWeight: flagged ? 500 : 400,
                       }}
                     >
                       {label}
                     </span>
-                  );
-                })()}
-              </td>
-              <td className="num" style={{ color: "var(--ink-soft)" }}>
-                {item.quantity ?? "—"}
-              </td>
-              <td className="num" style={{ color: item.totalTHB === null ? "var(--flag)" : "var(--ink)", fontWeight: 500 }}>
-                {item.totalTHB === null ? "n/p" : thb(item.totalTHB)}
-              </td>
-            </motion.tr>
-          ))}
+                  )}
+                </td>
+                <td className="num" style={{ color: "var(--ink-secondary)" }}>
+                  {item.quantity ?? "—"}
+                </td>
+                <td className="num" style={{ color: item.totalTHB === null ? "var(--bad)" : "var(--ink)", fontWeight: 600 }}>
+                  {item.totalTHB === null ? "n/p" : thb(item.totalTHB)}
+                </td>
+              </motion.tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

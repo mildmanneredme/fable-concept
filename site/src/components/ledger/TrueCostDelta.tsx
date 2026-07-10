@@ -13,7 +13,7 @@ interface TrueCostDeltaProps {
   assumptions?: string[];
 }
 
-function useCountUp(target: number, run: boolean, reduce: boolean, ms = 1100) {
+function useCountUp(target: number, run: boolean, reduce: boolean, ms = 800) {
   const [value, setValue] = useState(reduce ? target : 0);
   const started = useRef(false);
 
@@ -40,7 +40,7 @@ function useCountUp(target: number, run: boolean, reduce: boolean, ms = 1100) {
   }, [run]);
 
   // Safety net: never leave the figure stuck at 0 if the in-view trigger never
-  // fires (e.g. the user lingers elsewhere). Jump/animate to the true value.
+  // fires. Jump/animate to the true value.
   useEffect(() => {
     const id = setTimeout(() => animate.current(), 2600);
     return () => clearTimeout(id);
@@ -50,9 +50,10 @@ function useCountUp(target: number, run: boolean, reduce: boolean, ms = 1100) {
 }
 
 /**
- * The finale of the ledger: a Fraunces number that counts up on a raised paper
- * card — the money the quote never mentioned. Sub-line states the thesis:
- * what the quote shows vs. what you'll actually pay.
+ * The finale of the ledger, in the Insights language: a stat-card row
+ * (Quoted · Not priced · True cost) with a count-up on the hidden figure and a
+ * bad-tint trend pill, then a solid-blue horizontal bar comparing the quoted
+ * number to what you'll actually pay.
  */
 export function TrueCostDelta({
   quotedTHB,
@@ -69,72 +70,78 @@ export function TrueCostDelta({
 
   const likelyLow = quotedTHB + missingLowTHB;
   const likelyHigh = quotedTHB + missingHighTHB;
+  const axisMax = Math.max(likelyHigh, 1);
+  const quotedPct = (quotedTHB / axisMax) * 100;
+  const truePct = (likelyHigh / axisMax) * 100;
 
   return (
-    <div ref={ref} className="paper-raised" style={{ padding: "clamp(1.4rem, 3vw, 2.2rem)" }}>
-      <p className="t-eyebrow" style={{ marginBottom: "1rem" }}>
+    <div ref={ref} className="card" style={{ padding: "clamp(1.4rem, 3vw, 2rem)" }}>
+      <p className="t-eyebrow" style={{ marginBottom: "1.1rem" }}>
         True-cost delta
       </p>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "1rem", flexWrap: "wrap" }}>
-        <span className="font-mono t-small" style={{ color: "var(--ink-soft)" }}>
-          The quote shows
-        </span>
-        <span className="font-mono t-body" style={{ color: "var(--ink)", fontWeight: 500 }}>
-          {thb(quotedTHB)}
-        </span>
-      </div>
-
-      <hr className="hairline" style={{ margin: "0.9rem 0 1.2rem" }} />
-
-      <div style={{ display: "flex", alignItems: "flex-end", gap: "0.4rem", lineHeight: 0.9 }}>
-        <span className="font-display" style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", fontWeight: 460, color: "var(--flag)" }}>
-          +
-        </span>
-        <span
-          className="font-display"
-          aria-hidden="true"
-          style={{ fontSize: "clamp(2.75rem, 8vw, 4.5rem)", fontWeight: 480, color: "var(--flag)", letterSpacing: "-0.02em" }}
-        >
-          {thb(counted)}
-        </span>
-      </div>
-      {/* Accessible, static value for screen readers */}
-      <span className="sr-only-visually" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
-        At least {thb(missingLowTHB)} not shown in this quote.
-      </span>
-
-      <p className="font-mono t-small" style={{ color: "var(--ink-soft)", marginTop: "0.4rem" }}>
-        to {thb(missingHighTHB)} — items this quote never priced.
-      </p>
-
-      <p className="font-display" style={{ fontSize: "1.125rem", marginTop: "1.3rem", color: "var(--ink)", lineHeight: 1.35 }}>
-        What the quote shows vs. what you&apos;ll actually pay.
-      </p>
-
-      <div className="paper-card" style={{ marginTop: "1.2rem", padding: "0.9rem 1.1rem", background: "var(--flag-tint)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "1rem", flexWrap: "wrap" }}>
-          <span className="font-mono t-small" style={{ color: "var(--ink)" }}>You&apos;ll likely pay</span>
-          <span className="font-mono t-body" style={{ color: "var(--flag)", fontWeight: 600 }}>
+      {/* Stat-card row */}
+      <div style={{ display: "grid", gap: "0.85rem", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
+        <div className="stat-card">
+          <span className="stat-label">Quoted</span>
+          <span className="stat-value">{thb(quotedTHB)}</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-label">Not priced</span>
+          <span className="stat-value" style={{ color: "var(--bad)" }} aria-hidden>
+            +{thb(counted)}
+          </span>
+          <span className="sr-only">At least {thb(missingLowTHB)} not shown in this quote.</span>
+          <span className="trend trend-down" style={{ alignSelf: "flex-start" }}>
+            up to +{thb(missingHighTHB)}
+          </span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-label">Likely true cost</span>
+          <span className="stat-value" style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.75rem)" }}>
             {thbRange(likelyLow, likelyHigh)}
           </span>
         </div>
       </div>
 
+      {/* Blue bar comparison */}
+      <div style={{ marginTop: "1.6rem", display: "grid", gap: "0.9rem" }}>
+        <div>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.4rem" }}>
+            <span className="t-ui" style={{ color: "var(--ink-secondary)" }}>What the quote shows</span>
+          </div>
+          <div className="bar-track">
+            <div className="bar-fill" style={{ width: `${Math.max(6, quotedPct)}%` }}>
+              <span className="bar-value">{thb(quotedTHB)}</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.4rem" }}>
+            <span className="t-ui" style={{ color: "var(--ink-secondary)" }}>What you&apos;ll likely pay</span>
+          </div>
+          <div className="bar-track">
+            <div className="bar-fill" style={{ width: `${Math.max(6, active ? truePct : quotedPct)}%` }}>
+              <span className="bar-value">{thbRange(likelyLow, likelyHigh)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {assumptions && assumptions.length > 0 && (
-        <details style={{ marginTop: "1rem" }}>
-          <summary className="font-mono t-micro" style={{ color: "var(--ink-faint)", cursor: "pointer" }}>
+        <details style={{ marginTop: "1.2rem" }}>
+          <summary className="t-micro" style={{ color: "var(--ink-tertiary)", cursor: "pointer", fontWeight: 500 }}>
             How this estimate is built ({assumptions.length})
           </summary>
-          <ul className="font-mono t-micro" style={{ color: "var(--ink-soft)", marginTop: "0.6rem", paddingLeft: "1rem", display: "grid", gap: "0.4rem" }}>
+          <ul className="t-micro" style={{ color: "var(--ink-secondary)", marginTop: "0.6rem", paddingLeft: "1.1rem", display: "grid", gap: "0.4rem" }}>
             {assumptions.map((a, i) => (
-              <li key={i} style={{ listStyle: "square" }}>{a}</li>
+              <li key={i}>{a}</li>
             ))}
           </ul>
         </details>
       )}
 
-      <p className="disclosure" style={{ marginTop: "1rem" }}>
+      <p className="disclosure" style={{ marginTop: "1.1rem" }}>
         Flagged for your review — not medical or financial advice.
       </p>
     </div>

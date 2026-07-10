@@ -1,13 +1,16 @@
+import { BrandGlyph } from "@/components/site/BrandGlyph";
+
 export function Footer() {
   return (
-    <footer style={{ borderTop: "1px solid var(--hairline)", background: "var(--paper-2)" }}>
-      <div className="container" style={{ paddingBlock: "3rem" }}>
+    <footer className="footer-band">
+      <div className="container" style={{ paddingBlock: "3.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: "2rem", flexWrap: "wrap", alignItems: "flex-start" }}>
           <div>
-            <p className="font-mono" style={{ fontWeight: 600, letterSpacing: "0.22em", fontSize: "0.9375rem", color: "var(--ink)" }}>
-              PATIENTSIDE
-            </p>
-            <p className="font-mono" style={{ color: "var(--ink-faint)", fontSize: "0.75rem", letterSpacing: "0.06em", marginTop: "0.4rem" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+              <BrandGlyph size={28} tone="light" />
+              <span style={{ fontWeight: 650, fontSize: "1.0625rem", letterSpacing: "-0.01em", color: "#fff" }}>Patientside</span>
+            </div>
+            <p style={{ color: "#9AA1AC", fontSize: "0.8125rem", marginTop: "0.6rem" }}>
               Paid by you. Never by clinics.
             </p>
           </div>
@@ -18,29 +21,34 @@ export function Footer() {
               ["Pricing", "#pricing"],
               ["Questions", "#faq"],
             ].map(([label, href]) => (
-              <a key={href} href={href} className="t-small" style={{ color: "var(--ink-soft)", textDecoration: "none" }}>
+              <a
+                key={href}
+                href={href}
+                className="t-small"
+                style={{ color: "#9AA1AC", textDecoration: "none" }}
+              >
                 {label}
               </a>
             ))}
           </nav>
         </div>
 
-        <hr className="hairline" style={{ margin: "2rem 0 1.4rem" }} />
+        <hr style={{ border: 0, borderTop: "1px solid rgba(255,255,255,0.1)", margin: "2rem 0 1.4rem" }} />
 
         <div style={{ display: "grid", gap: "0.6rem" }}>
-          <p className="disclosure">
+          <p style={{ color: "#9AA1AC", fontSize: "0.8125rem", lineHeight: 1.5, margin: 0 }}>
             Patientside (concept). A patient-side navigator entity would contract with patients from
             their home country and take no clinic commissions.
           </p>
-          <p className="disclosure">
+          <p style={{ color: "#9AA1AC", fontSize: "0.8125rem", lineHeight: 1.5, margin: 0 }}>
             Sample data throughout. All clinics, quotes, prices, and records are fictional and created
             for demonstration.
           </p>
-          <p className="disclosure">
+          <p style={{ color: "#9AA1AC", fontSize: "0.8125rem", lineHeight: 1.5, margin: 0 }}>
             Ambient footage on this page is AI-generated (synthetic imagery), created for demonstration —
             not documentary footage of any real place.
           </p>
-          <p className="disclosure">
+          <p style={{ color: "#9AA1AC", fontSize: "0.8125rem", lineHeight: 1.5, margin: 0 }}>
             Built as a concept demonstration — not a live service. Flagged for your review; not medical
             or financial advice.
           </p>

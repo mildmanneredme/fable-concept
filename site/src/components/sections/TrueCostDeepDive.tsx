@@ -29,15 +29,15 @@ export function TrueCostDeepDive() {
       lede="The same case — two upper-molar implants and crowns — quoted by three fictional Bangkok clinics, lined up on the items that actually move the price."
     >
       {!comparison ? (
-        <p className="font-mono t-small" style={{ color: "var(--ink-soft)" }}>Aligning the three quotes…</p>
+        <p className="t-small" style={{ color: "var(--ink-secondary)" }}>Aligning the three quotes…</p>
       ) : (
         <ComparisonTable comparison={comparison} />
       )}
 
       <div className="two-up" style={{ marginTop: "3rem", alignItems: "start" }}>
         <div>
-          <p className="t-eyebrow" style={{ marginBottom: "1rem" }}>The cheapest-looking quote, audited</p>
-          <p className="t-body" style={{ color: "var(--ink-soft)", maxWidth: "46ch", marginBottom: "1.4rem" }}>
+          <p className="t-eyebrow" style={{ marginBottom: "0.9rem" }}>The cheapest-looking quote, audited</p>
+          <p className="t-body" style={{ maxWidth: "46ch", marginBottom: "1.4rem" }}>
             Sukhumvit 33 is the lowest number on paper. Here is what it never priced.
           </p>
           {cheapest && (

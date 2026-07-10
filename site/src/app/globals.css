@@ -1,104 +1,59 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   PATIENTSIDE — "The honest ledger" theme system
-   Light "paper" + dark "ink paper" token sets. Color is semantic only.
+   PATIENTSIDE — "Arcade" product-SaaS design system
+   Pure-white ground, one grotesque family (Inter), one royal-blue accent used
+   sparingly. Status colors are semantic only. Light theme ONLY.
    ========================================================================== */
 
 :root {
-  /* Light — "paper" */
-  --paper: #faf6ef;
-  --paper-2: #f2ebdf;
-  --paper-3: #e7decf;
-  --ink: #0f1f33;
-  --ink-soft: #4a5a70;
-  --ink-faint: #8a94a6;
-  --jade: #1e7a5f;
-  --jade-tint: #e3efe9;
-  --flag: #c24a31;
-  --flag-tint: #f6e7e1;
-  --amber: #b08215;
-  --amber-tint: #f4ecd9;
+  --bg: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --ink: #111318;
+  --ink-secondary: #5b6472;
+  --ink-tertiary: #9aa1ac;
+  --line: #e6e8ec;
+  --accent: #2b4bf2;
+  --accent-hover: #2440d8;
+  --accent-weak: #eef1fe;
+  --good: #188a4c;
+  --good-tint: #e7f6ed;
+  --warn: #a16207;
+  --warn-tint: #fdf3d6;
+  --bad: #d93025;
+  --bad-tint: #fceae8;
+  --footer: #191c20;
 
-  /* Elevation — one soft paper-lift only */
-  --lift: 0 1px 2px rgb(15 31 51 / 0.06), 0 8px 24px rgb(15 31 51 / 0.07);
-  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --r-card: 14px;
+  --r-btn: 10px;
+  --r-pill: 6px;
+  --r-modal: 16px;
+  --r-field: 10px;
 
-  --radius: 2px;
-  --content: 1200px;
+  --shadow-pop: 0 12px 32px rgb(17 19 24 / 0.1);
 
-  /* Grain tuned per theme (dark needs a touch more) */
-  --grain-opacity: 0.028;
+  --content: 1120px;
 }
 
-/* Dark — "ink paper". prefers-color-scheme default, overridable via data-theme */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0d1826;
-    --paper-2: #122032;
-    --paper-3: #1b2c42;
-    --ink: #efe9dc;
-    --ink-soft: #b4bdcb;
-    --ink-faint: #77839a;
-    --jade: #3fa982;
-    --jade-tint: #12312a;
-    --flag: #e2694c;
-    --flag-tint: #3a1f18;
-    --amber: #d9a643;
-    --amber-tint: #33290f;
-    --lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px rgb(0 0 0 / 0.45);
-    --hairline: color-mix(in srgb, var(--ink) 18%, transparent);
-    --grain-opacity: 0.04;
-  }
-}
-
-/* Explicit dark override (toggle) — wins over the media query above */
-:root[data-theme="dark"] {
-  --paper: #0d1826;
-  --paper-2: #122032;
-  --paper-3: #1b2c42;
-  --ink: #efe9dc;
-  --ink-soft: #b4bdcb;
-  --ink-faint: #77839a;
-  --jade: #3fa982;
-  --jade-tint: #12312a;
-  --flag: #e2694c;
-  --flag-tint: #3a1f18;
-  --amber: #d9a643;
-  --amber-tint: #33290f;
-  --lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px rgb(0 0 0 / 0.45);
-  --hairline: color-mix(in srgb, var(--ink) 18%, transparent);
-  --grain-opacity: 0.04;
-}
-
-/* Expose tokens to Tailwind utilities (bg-paper, text-ink, border-hairline…).
-   `inline` keeps the var() reference so theme switching stays dynamic. */
+/* Expose tokens to Tailwind utilities (bg-[var(--bg)] style still works; these
+   named colors let the story components' bg-[#0b1119] classes coexist). */
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-paper-3: var(--paper-3);
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-faint: var(--ink-faint);
-  --color-jade: var(--jade);
-  --color-jade-tint: var(--jade-tint);
-  --color-flag: var(--flag);
-  --color-flag-tint: var(--flag-tint);
-  --color-amber: var(--amber);
-  --color-amber-tint: var(--amber-tint);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
 
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-public-sans);
-  --font-mono: var(--font-plex-mono);
-
-  --radius-paper: 2px;
+  --font-sans: var(--font-inter);
 }
 
 /* ---------------------------------------------------------------------------
    Base
    ------------------------------------------------------------------------- */
 * {
-  border-color: var(--hairline);
+  border-color: var(--line);
 }
 
 html {
@@ -109,335 +64,531 @@ html {
 }
 
 body {
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  position: relative;
+  font-feature-settings: "cv11", "ss01";
   min-height: 100dvh;
 }
 
-/* Paper grain — a subtle SVG-noise overlay on the page ground. No gradients. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* Keep app content above the grain */
-body > * {
-  position: relative;
-  z-index: 1;
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
 }
 
 /* ---------------------------------------------------------------------------
-   Type scale — 12 / 14 / 16 / 18 / 22 / 28 / 36 / 52 / 72 / 96
-   Display = Fraunces, Body/UI = Public Sans, Ledger/stamps = IBM Plex Mono
+   Type — one family, confident weights
+   Display 56/44/32 · section 28/24 @650 · card 16–18 @600 · body 15–16 ·
+   UI 13–14 @500 · eyebrows 13 @500 tertiary, sentence case.
    ------------------------------------------------------------------------- */
-.font-display { font-family: var(--font-display), Georgia, "Times New Roman", serif; font-optical-sizing: auto; }
-.font-sans-ui { font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
-.font-mono { font-family: var(--font-mono), ui-monospace, "SFMono-Regular", monospace; font-variant-numeric: tabular-nums; }
-
-.t-eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.8125rem; /* 13 */
-  line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-  font-weight: 500;
-}
-
-.t-display-3xl {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: clamp(3.25rem, 8vw, 6rem);   /* up to 96 */
-  line-height: 0.95;
+.t-display {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.4vw, 3.5rem); /* up to 56 */
+  line-height: 1.05;
   letter-spacing: -0.02em;
 }
-.t-display-2xl {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: clamp(2.75rem, 6vw, 4.5rem);  /* up to 72 */
-  line-height: 0.98;
+.t-display-2 {
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 2.75rem); /* up to 44 */
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
-.t-display-xl {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 440;
-  font-size: clamp(2.25rem, 4.4vw, 3.25rem); /* up to 52 */
-  line-height: 1.02;
+.t-section {
+  font-weight: 650;
+  font-size: clamp(1.5rem, 3vw, 1.75rem); /* up to 28 */
+  line-height: 1.15;
   letter-spacing: -0.015em;
 }
-.t-display-lg {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 460;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);  /* up to 36 */
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+.t-section-sm {
+  font-weight: 650;
+  font-size: 1.5rem; /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.012em;
 }
-.t-display-md {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 480;
-  font-size: 1.75rem; /* 28 */
-  line-height: 1.1;
-  letter-spacing: -0.005em;
-}
-.t-title {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 1.375rem; /* 22 */
-  line-height: 1.15;
+.t-card-title {
+  font-weight: 600;
+  font-size: 1.0625rem; /* 17 */
+  line-height: 1.3;
+  letter-spacing: -0.006em;
 }
 .t-lead {
-  font-size: 1.125rem; /* 18 */
+  font-size: 1.0625rem; /* 17 */
   line-height: 1.55;
-  color: var(--ink-soft);
+  color: var(--ink-secondary);
 }
-.t-body { font-size: 1rem; line-height: 1.6; }
-.t-small { font-size: 0.875rem; line-height: 1.5; }
-.t-micro { font-size: 0.75rem; line-height: 1.4; }
+.t-body {
+  font-size: 0.9375rem; /* 15 */
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+.t-small {
+  font-size: 0.875rem; /* 14 */
+  line-height: 1.5;
+}
+.t-micro {
+  font-size: 0.75rem; /* 12 */
+  line-height: 1.4;
+}
+.t-ui {
+  font-size: 0.8125rem; /* 13 */
+  font-weight: 500;
+  line-height: 1.3;
+}
+.t-eyebrow {
+  font-size: 0.8125rem; /* 13 */
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-tertiary);
+  letter-spacing: 0;
+  text-transform: none;
+}
 
 /* ---------------------------------------------------------------------------
-   Furniture — hairlines, paper cards, eyebrows, exhibit labels
+   Layout furniture
    ------------------------------------------------------------------------- */
-.hairline { border: 0; border-top: 1px solid var(--hairline); }
-
-.paper-card {
-  background-color: var(--paper-2);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-}
-.paper-raised {
-  background-color: var(--paper);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  box-shadow: var(--lift);
-}
-
-.exhibit-label {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-faint);
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.exhibit-label::before {
-  content: "";
-  width: 1.6rem;
-  height: 1px;
-  background: var(--ink-faint);
-  display: inline-block;
-}
-
-/* Section rhythm */
 .section {
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
 }
 .container {
   width: 100%;
   max-width: var(--content);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+.hairline {
+  border: 0;
+  border-top: 1px solid var(--line);
 }
 
-/* ---------------------------------------------------------------------------
-   Buttons — paper, 2px radius, say what happens
-   ------------------------------------------------------------------------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1;
-  padding: 0.85rem 1.35rem;
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-  text-decoration: none;
+/* Card — white, hairline, radius 14, no shadow */
+.card {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
 }
-.btn-primary {
-  background-color: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-.btn-primary:hover { background-color: color-mix(in srgb, var(--ink) 88%, var(--jade)); }
-.btn-secondary {
-  background-color: transparent;
-  color: var(--ink);
-  border-color: var(--hairline);
-}
-.btn-secondary:hover { background-color: var(--paper-2); border-color: var(--ink-faint); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-/* Paper price tag */
-.paper-tag {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-  background: var(--amber-tint);
-  border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
-  border-radius: var(--radius);
-  padding: 0.2rem 0.5rem;
-  white-space: nowrap;
+.panel-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
 }
 
-/* ---------------------------------------------------------------------------
-   Focus — visible keyboard ring (2px ink offset)
-   ------------------------------------------------------------------------- */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-  border-radius: var(--radius);
-}
-:where([data-theme="dark"]) :focus-visible,
-:where(button, a, input):focus-visible { outline-color: var(--ink); }
-
-/* ---------------------------------------------------------------------------
-   Ledger table
-   ------------------------------------------------------------------------- */
-.ledger-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.875rem;
-}
-.ledger-table th,
-.ledger-table td {
-  padding: 0.7rem 0.9rem;
-  border-bottom: 1px solid var(--hairline);
-  text-align: left;
-  vertical-align: top;
-}
-.ledger-table td.num,
-.ledger-table th.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.ledger-table thead th {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-faint);
-  font-weight: 500;
-}
-
-.row-missing { background-color: var(--flag-tint); }
-.row-vague { background-color: var(--amber-tint); }
-.cell-missing { color: var(--flag); font-weight: 600; }
-
-/* Table horizontal scroll only inside its container */
-.table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-}
-
-/* ---------------------------------------------------------------------------
-   Reduced motion — all marginalia render final-state instantly
-   ------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-}
-
-/* Utility: sample-data disclosure */
-.disclosure {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-faint);
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-  background: var(--ink);
-  color: var(--paper);
-  padding: 0.6rem 1rem;
-  border-radius: var(--radius);
-}
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-}
-
-/* Analyzer: line items + audit stack on mobile, sit side by side on desktop */
-@media (min-width: 1040px) {
-  .analysis-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) !important;
-  }
-}
-
-/* Generic two-up that collapses under 780px */
+/* Two-up + card grids */
 .two-up {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
   grid-template-columns: 1fr;
 }
 @media (min-width: 820px) {
-  .two-up { grid-template-columns: 1fr 1fr; }
+  .two-up {
+    grid-template-columns: 1fr 1fr;
+  }
 }
-
 .card-grid {
   display: grid;
   gap: 1.25rem;
   grid-template-columns: 1fr;
 }
 @media (min-width: 720px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 @media (min-width: 1000px) {
-  .card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+/* Pricing — 1 / 2 / 4 columns */
+.pricing-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+@media (min-width: 640px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons — radius 10
+   ------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--r-btn);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
   white-space: nowrap;
-  border: 0;
+}
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.btn-secondary {
+  background-color: var(--bg);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-secondary:hover {
+  background-color: var(--bg-subtle);
+}
+.btn-quiet {
+  background-color: var(--bg-subtle);
+  color: var(--ink);
+  border-color: transparent;
+}
+.btn-quiet:hover {
+  background-color: var(--line);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-block {
+  width: 100%;
 }
 
-/* Accordion (FAQ) */
+/* ---------------------------------------------------------------------------
+   Fields — bg-subtle fill, radius 10, blue ring on focus
+   ------------------------------------------------------------------------- */
+.field {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--r-field);
+  padding: 0.7rem 0.85rem;
+  width: 100%;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.field:hover {
+  border-color: var(--line);
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239AA1AC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Chips — white, hairline, radius 10; selected = blue outline + weak fill
+   ------------------------------------------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  text-align: left;
+}
+.chip:hover {
+  background-color: var(--bg-subtle);
+}
+.chip[aria-pressed="true"],
+.chip[aria-selected="true"],
+.chip.is-selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background-color: var(--accent-weak);
+}
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Status pills — the new stamp. 12px 600, tint bg + strong fg, radius 6.
+   ------------------------------------------------------------------------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.28rem 0.5rem;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.pill-good {
+  color: var(--good);
+  background-color: var(--good-tint);
+}
+.pill-warn {
+  color: var(--warn);
+  background-color: var(--warn-tint);
+}
+.pill-bad {
+  color: var(--bad);
+  background-color: var(--bad-tint);
+}
+.pill-neutral {
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  font-weight: 500;
+}
+.pill-accent {
+  color: var(--accent);
+  background-color: var(--accent-weak);
+}
+
+/* Trend pills (stat cards): tiny up/down with arrow */
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.24rem 0.42rem;
+  border-radius: var(--r-pill);
+}
+.trend-up {
+  color: var(--good);
+  background-color: var(--good-tint);
+}
+.trend-down {
+  color: var(--bad);
+  background-color: var(--bad-tint);
+}
+
+/* ---------------------------------------------------------------------------
+   Stat card — small gray label, big number, tiny trend pill
+   ------------------------------------------------------------------------- */
+.stat-card {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+.stat-value {
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem); /* 32–40 */
+  font-weight: 650;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Horizontal bar chart — solid blue fill on a subtle track, value label
+   ------------------------------------------------------------------------- */
+.bar-track {
+  position: relative;
+  height: 34px;
+  background-color: var(--bg-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 0.6rem;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar-value {
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Borderless table in a card — gray 13px headers, hairline dividers, 15px rows
+   ------------------------------------------------------------------------- */
+.a-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.a-table th,
+.a-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.a-table thead th {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.a-table tbody tr:last-child td,
+.a-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.a-table td.num,
+.a-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cell-bad {
+  background-color: var(--bad-tint);
+}
+.cell-bad .cell-detail {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+/* ---------------------------------------------------------------------------
+   Numbered-circle steppers with dotted connectors
+   ------------------------------------------------------------------------- */
+.step-circle {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background-color: var(--bg);
+  color: var(--ink-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.step-circle.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+}
+.step-circle.is-done {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+}
+.step-connector {
+  flex: 1 1 auto;
+  border-top: 2px dotted var(--line);
+  min-width: 1.5rem;
+  align-self: center;
+}
+.step-connector.is-done {
+  border-top-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Gradient panel — soft blue radial + faint concentric arcs
+   ------------------------------------------------------------------------- */
+.gradient-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 120% at 78% 8%, #dbe7ff 0%, #f5f9ff 46%, #ffffff 100%);
+}
+.gradient-panel::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -25%;
+  width: 130%;
+  height: 130%;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    circle at 82% 12%,
+    rgba(43, 75, 242, 0.08) 0,
+    rgba(43, 75, 242, 0.08) 1px,
+    transparent 1px,
+    transparent 44px
+  );
+  -webkit-mask-image: radial-gradient(circle at 82% 12%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 82% 12%, #000 0%, transparent 62%);
+}
+
+/* ---------------------------------------------------------------------------
+   Footer band — near-black surface
+   ------------------------------------------------------------------------- */
+.footer-band {
+  background-color: var(--footer);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------------
+   Focus — visible blue ring, 2px offset
+   ------------------------------------------------------------------------- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-pill);
+}
+
+/* ---------------------------------------------------------------------------
+   Accordion (FAQ) — plain hairline dividers, chevron rotate
+   ------------------------------------------------------------------------- */
 details.faq {
-  border-top: 1px solid var(--hairline);
-  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+details.faq:last-of-type {
+  border-bottom: 1px solid var(--line);
 }
 details.faq summary {
   cursor: pointer;
@@ -445,27 +596,30 @@ details.faq summary {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  align-items: baseline;
+  align-items: center;
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 1.15rem 0;
 }
-details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
 details.faq summary::after {
-  content: "+";
-  font-family: var(--font-mono), monospace;
-  color: var(--ink-faint);
-  font-size: 1.2rem;
-  line-height: 1;
+  content: "";
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239AA1AC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s ease;
 }
-details.faq[open] summary::after { content: "–"; }
-details.faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-/* How-it-works rows: text over vignette on mobile, side by side on desktop */
-@media (min-width: 900px) {
-  .how-row { grid-template-columns: 1.3fr 0.9fr !important; }
+details.faq[open] summary::after {
+  transform: rotate(180deg);
 }
 
-/* 90-day timeline — vertical on mobile, one horizontal graphic on desktop */
+/* ---------------------------------------------------------------------------
+   90-day timeline — vertical on mobile, horizontal stepper on desktop
+   ------------------------------------------------------------------------- */
 .timeline {
   display: grid;
   grid-template-columns: 1fr;
@@ -484,20 +638,36 @@ details.faq summary:focus-visible { outline: 2px solid var(--ink); outline-offse
   align-self: stretch;
 }
 .timeline-dot {
-  width: 13px;
-  height: 13px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1.5px solid var(--jade);
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   flex: 0 0 auto;
 }
+.timeline-dot.is-filled {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
 .timeline-line {
-  width: 1px;
+  width: 2px;
   flex: 1 1 auto;
-  background: var(--hairline);
-  margin-top: 2px;
+  border-left: 2px dotted var(--line);
+  margin-top: 4px;
   min-height: 24px;
 }
-@media (min-width: 820px) {
+.timeline-line.is-filled {
+  border-left-color: var(--accent);
+}
+@media (min-width: 860px) {
   .timeline {
     grid-template-columns: repeat(6, 1fr);
     gap: 0;
@@ -506,7 +676,7 @@ details.faq summary:focus-visible { outline: 2px solid var(--ink); outline-offse
   .timeline-node {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    gap: 0.8rem;
+    gap: 0.9rem;
     padding-right: 0.6rem;
   }
   .timeline-marker {
@@ -516,27 +686,92 @@ details.faq summary:focus-visible { outline: 2px solid var(--ink); outline-offse
   }
   .timeline-line {
     width: auto;
-    height: 1px;
+    height: 2px;
+    border-left: 0;
+    border-top: 2px dotted var(--line);
     flex: 1 1 auto;
     margin-top: 0;
-    margin-left: 4px;
+    margin-left: 6px;
     min-height: 0;
+  }
+  .timeline-line.is-filled {
+    border-top-color: var(--accent);
   }
 }
 
-/* Pricing tariff */
-.tariff { border-top: 1px solid var(--hairline); }
-.tariff-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.6rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--hairline);
-  align-items: baseline;
+/* ---------------------------------------------------------------------------
+   Analyzer + how-it-works responsive helpers
+   ------------------------------------------------------------------------- */
+@media (min-width: 1040px) {
+  .analysis-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) !important;
+  }
 }
-.tariff-price { font-family: var(--font-mono), monospace; font-size: 1.5rem; color: var(--ink); font-weight: 500; }
-@media (min-width: 760px) {
-  .tariff-row { grid-template-columns: 15rem 1fr auto; gap: 1.6rem; }
-  .tariff-tier { max-width: 15rem; }
-  .tariff-price { text-align: right; }
+@media (min-width: 900px) {
+  .how-row {
+    grid-template-columns: 1.15fr 0.85fr !important;
+  }
+}
+
+/* Header nav collapses on narrow screens (CTA always stays). */
+@media (max-width: 640px) {
+  .ps-header-nav {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------------- */
+.disclosure {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-tertiary);
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--r-btn);
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes ps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

@@ -3,12 +3,12 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Structure-as-information: each section is an Exhibit in the dossier
- * ("EXHIBIT D — TRUE-COST"). Reveals on scroll with a small fade + translate.
+ * Section wrapper: a plain gray eyebrow, a section title, and a lede — the
+ * dossier "Exhibit" metaphor is retired. Reveals on scroll with a calm
+ * fade + 8px translate.
  */
 export function Exhibit({
   id,
-  letter,
   label,
   title,
   lede,
@@ -17,7 +17,8 @@ export function Exhibit({
   bleed = false,
 }: {
   id?: string;
-  letter: string;
+  /** kept for call-site compatibility; no longer rendered */
+  letter?: string;
   label: string;
   title?: React.ReactNode;
   lede?: React.ReactNode;
@@ -32,25 +33,25 @@ export function Exhibit({
     <section id={id} className="section" aria-labelledby={id ? `${id}-title` : undefined}>
       <div className={bleed ? undefined : "container"}>
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={reduce ? { duration: 0 } : { duration: 0.4, ease: "easeOut" }}
+          transition={reduce ? { duration: 0 } : { duration: 0.35, ease: "easeOut" }}
         >
-          <p className="exhibit-label" style={{ marginBottom: "1.2rem" }}>
-            Exhibit {letter} — {label}
+          <p className="t-eyebrow" style={{ marginBottom: "0.9rem" }}>
+            {label}
           </p>
           {title && (
             <Heading
               id={id ? `${id}-title` : undefined}
-              className="t-display-lg"
-              style={{ maxWidth: "22ch", marginBottom: lede ? "1rem" : "2rem" }}
+              className="t-section"
+              style={{ maxWidth: "24ch", marginBottom: lede ? "0.9rem" : "2rem" }}
             >
               {title}
             </Heading>
           )}
           {lede && (
-            <p className="t-lead" style={{ maxWidth: "60ch", marginBottom: "2.4rem" }}>
+            <p className="t-lead" style={{ maxWidth: "62ch", marginBottom: "2.4rem" }}>
               {lede}
             </p>
           )}

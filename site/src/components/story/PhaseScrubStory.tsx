@@ -57,19 +57,51 @@ export function PhaseScrubStory(props: PhaseScrubStoryProps) {
   const effectsEnabled = useEffectsEnabled()
 
   if (!effectsEnabled) {
+    // Reduced-motion / effects-off: four stacked framed cards on white.
     return (
-      <div>
+      <div style={{ background: 'var(--bg)' }}>
         {props.phases.map((phase, i) => (
-          <section key={i} className="relative min-h-[100dvh] overflow-hidden bg-[#0b1119]">
-            <Image src={phase.poster} alt="" aria-hidden fill sizes="100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-[#0b1119]/45" aria-hidden />
-            <div className="relative z-10 flex min-h-[100dvh] items-stretch">{phase.content}</div>
+          <section key={i} className="section" style={{ paddingBlock: 'clamp(2rem, 5vw, 3.5rem)' }}>
+            <div className="container">
+              <div style={{ display: 'grid', gap: '1.4rem', maxWidth: '62rem', marginInline: 'auto' }}>
+                <StepperDots count={props.phases.length} active={i} />
+                {phase.content}
+                <div
+                  className="card"
+                  style={{
+                    position: 'relative',
+                    overflow: 'hidden',
+                    borderRadius: 'var(--r-modal)',
+                    aspectRatio: '16 / 9',
+                    background: '#0b1119',
+                  }}
+                >
+                  <Image src={phase.poster} alt="" aria-hidden fill sizes="100vw" className="object-cover" />
+                </div>
+              </div>
+            </div>
           </section>
         ))}
       </div>
     )
   }
   return <StoryStage {...props} />
+}
+
+/** Numbered-circle stepper with dotted connectors; blue up to the active phase. */
+function StepperDots({ count, active }: { count: number; active: number }) {
+  return (
+    <div role="presentation" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', maxWidth: '30rem' }}>
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} style={{ display: 'flex', alignItems: 'center', flex: i < count - 1 ? 1 : '0 0 auto' }}>
+          <span className={`step-circle${i === active ? ' is-active' : i < active ? ' is-done' : ''}`}>
+            {i + 1}
+          </span>
+          {i < count - 1 && <span className={`step-connector${i < active ? ' is-done' : ''}`} />}
+        </div>
+      ))}
+    </div>
+  )
 }
 
 function StoryStage({
@@ -465,59 +497,73 @@ function StoryStage({
 
   return (
     <ScrubProgressContext.Provider value={scrollYProgress}>
-      <div ref={wrapperRef} style={{ height: `${totalVh}vh` }} className="relative bg-[#0b1119]">
+      <div ref={wrapperRef} style={{ height: `${totalVh}vh`, background: 'var(--bg)' }} className="relative">
         <div className="sticky top-0 h-[100dvh] overflow-hidden">
-          {/* Cinematic letterbox bars (constant, ink-navy) */}
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[5.5vh] bg-[#0b1119]" />
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[5.5vh] bg-[#0b1119]" />
-          {/* Poster of phase 1 behind everything (LCP + pre-video paint).
-              Wrapped in a relative-positioned box so next/image `fill` has a
-              valid positioned parent (the sticky container is not accepted). */}
-          <div className="absolute inset-0">
-            <Image
-              src={phases[0].poster}
-              alt=""
-              aria-hidden
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
+          <div
+            className="container"
+            style={{
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              paddingTop: 'clamp(1.5rem, 4vh, 2.5rem)',
+              paddingBottom: 'clamp(1.5rem, 4vh, 2.5rem)',
+            }}
+          >
+            {/* Numbered-circle stepper (phase 1→N) */}
+            <StepperDots count={phases.length} active={activePhase} />
+
+            {/* Phase copy above the frame, cross-fading per plateau */}
+            <div style={{ position: 'relative', flex: '0 0 auto', height: 'clamp(190px, 30vh, 270px)', marginTop: '1.3rem' }}>
+              {phases.map((phase, i) => {
+                if (!phase.content) return null
+                const seg = segments.find((s) => s.type === 'plateau' && s.index === i)!
+                return (
+                  <PhaseCopy key={`copy-${i}`} start={seg.start} end={seg.end} isFirst={i === 0}>
+                    {phase.content}
+                  </PhaseCopy>
+                )
+              })}
+            </div>
+
+            {/* Framed cinematic card on white */}
+            <div style={{ flex: '1 1 auto', minHeight: 0, display: 'flex' }}>
+              <div
+                style={{
+                  position: 'relative',
+                  flex: 1,
+                  minHeight: 0,
+                  borderRadius: 'var(--r-modal)',
+                  border: '1px solid var(--line)',
+                  overflow: 'hidden',
+                  background: '#0b1119',
+                }}
+              >
+                {/* Poster of phase 1 behind everything (LCP + pre-video paint). */}
+                <Image src={phases[0].poster} alt="" aria-hidden fill priority sizes="100vw" className="object-cover" />
+                {/* Scrub canvas. Never faded: retains the last transition frame. */}
+                <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+                {/* One ambient loop per phase; only the resting one is visible/playing */}
+                {phases.map((phase, i) => (
+                  <video
+                    key={i}
+                    ref={(el) => {
+                      videoRefs.current[i] = el
+                    }}
+                    src={phase.loopSrc}
+                    poster={phase.poster}
+                    muted
+                    loop
+                    playsInline
+                    preload={i === 0 ? 'auto' : 'metadata'}
+                    aria-hidden="true"
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+                      !inTransition && activePhase === i ? 'opacity-100' : 'pointer-events-none opacity-0'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-          {/* Scrub canvas. Never faded: it retains the last transition frame
-              (visually identical to the adjacent loop's anchor), so end-of-step
-              crossfades reveal the correct scene rather than the base poster —
-              fading it caused a flash of phase 1's poster behind the stack. */}
-          <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-          {/* One ambient loop per phase; only the resting one is visible/playing */}
-          {phases.map((phase, i) => (
-            <video
-              key={i}
-              ref={(el) => {
-                videoRefs.current[i] = el
-              }}
-              src={phase.loopSrc}
-              poster={phase.poster}
-              muted
-              loop
-              playsInline
-              preload={i === 0 ? 'auto' : 'metadata'}
-              aria-hidden="true"
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-                !inTransition && activePhase === i ? 'opacity-100' : 'pointer-events-none opacity-0'
-              }`}
-            />
-          ))}
-          {/* Step copy, faded per plateau */}
-          {phases.map((phase, i) => {
-            if (!phase.content) return null
-            const seg = segments.find((s) => s.type === 'plateau' && s.index === i)!
-            return (
-              <PhaseCopy key={`copy-${i}`} start={seg.start} end={seg.end} isFirst={i === 0}>
-                {phase.content}
-              </PhaseCopy>
-            )
-          })}
         </div>
       </div>
     </ScrubProgressContext.Provider>
@@ -550,7 +596,7 @@ function PhaseCopy({
   // content (pointer-events-auto inside), so hide the layer entirely at ~0.
   const visibility = useTransform(opacity, (o) => (o < 0.03 ? 'hidden' : 'visible'))
   return (
-    <motion.div style={{ opacity, visibility }} className="pointer-events-none absolute inset-0 z-10">
+    <motion.div style={{ opacity, visibility }} className="pointer-events-none absolute inset-0">
       {children}
     </motion.div>
   )

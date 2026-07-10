@@ -1,6 +1,8 @@
 "use client";
 
 import { Exhibit } from "@/components/site/Exhibit";
+import { BrandGlyph } from "@/components/site/BrandGlyph";
+import { CheckGlyph } from "@/components/ledger/Glyphs";
 
 const PLEDGE = [
   "We are paid only by you — never by clinics, and never in commission.",
@@ -13,40 +15,42 @@ export function FounderTrust() {
   return (
     <Exhibit
       id="founder"
-      letter="I"
       label="Independence"
       title="The only advisor on your side of the table."
       lede="Almost every advisor in this market is paid by the clinic they send you to. That is not a flaw in how they work — it is how they are built. We built the opposite."
     >
-      <div className="two-up" style={{ alignItems: "start" }}>
-        <ul style={{ display: "grid", gap: "1.2rem", margin: 0, padding: 0, listStyle: "none" }}>
-          {PLEDGE.map((p) => (
-            <li key={p} style={{ borderTop: "1px solid var(--hairline)", paddingTop: "1.1rem", display: "flex", gap: "0.9rem" }}>
-              <span aria-hidden className="font-mono" style={{ color: "var(--jade)", fontSize: "0.9rem", flex: "0 0 auto" }}>—</span>
+      <div className="two-up" style={{ alignItems: "stretch" }}>
+        <ul style={{ display: "grid", gap: "0", margin: 0, padding: 0, listStyle: "none", alignSelf: "center" }}>
+          {PLEDGE.map((p, i) => (
+            <li
+              key={p}
+              style={{
+                borderTop: i === 0 ? "none" : "1px solid var(--line)",
+                paddingBlock: "1.1rem",
+                display: "flex",
+                gap: "0.75rem",
+                alignItems: "flex-start",
+              }}
+            >
+              <span style={{ flex: "0 0 auto", marginTop: "0.15rem" }}><CheckGlyph size={18} /></span>
               <span className="t-body" style={{ color: "var(--ink)" }}>{p}</span>
             </li>
           ))}
         </ul>
 
-        {/* Editorial desk motif — no fabricated founder portrait */}
-        <div className="paper-card" style={{ padding: "clamp(1.4rem, 3vw, 2rem)" }}>
-          <p className="t-eyebrow" style={{ marginBottom: "1rem" }}>On the desk</p>
-          <dl style={{ display: "grid", gap: "0.9rem", margin: 0 }}>
-            {[
-              ["A linen-bound dossier", "opened to a jade ribbon bookmark"],
-              ["Reading glasses", "folded on the page"],
-              ["A cup of tea", "gone cold, twice re-read"],
-              ["No brochures", "there is nothing here to sell you"],
-            ].map(([a, b]) => (
-              <div key={a} style={{ display: "flex", justifyContent: "space-between", gap: "1rem", borderTop: "1px solid var(--hairline)", paddingTop: "0.7rem" }}>
-                <dt className="t-body" style={{ color: "var(--ink)", fontWeight: 500 }}>{a}</dt>
-                <dd className="t-small" style={{ margin: 0, color: "var(--ink-soft)", textAlign: "right", maxWidth: "22ch" }}>{b}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="disclosure" style={{ marginTop: "1.4rem" }}>
-            Editorial description, not a photograph. This is a concept demonstration.
-          </p>
+        {/* Gradient panel visual — concentric arcs + the wordmark glyph, large */}
+        <div className="gradient-panel" style={{ minHeight: 320, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "clamp(1.6rem, 4vw, 2.4rem)" }}>
+          <div style={{ position: "relative", zIndex: 1, display: "flex", justifyContent: "flex-start" }}>
+            <BrandGlyph size={72} />
+          </div>
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <p className="t-section-sm" style={{ color: "var(--ink)", margin: 0, maxWidth: "18ch" }}>
+              Paid by you. Never by clinics.
+            </p>
+            <p className="t-small" style={{ color: "var(--ink-secondary)", marginTop: "0.6rem", maxWidth: "34ch" }}>
+              One flat fee, published in advance — and not one baht of it comes from a clinic.
+            </p>
+          </div>
         </div>
       </div>
     </Exhibit>

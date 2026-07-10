@@ -2,16 +2,13 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { ChecklistFinding } from "@/lib/types";
-import { StatusMark } from "./StatusMark";
-import { TerracottaStamp } from "./TerracottaStamp";
-import { AmberWavyUnderline } from "./AmberWavyUnderline";
-import { MarginaliaNote } from "./MarginaliaNote";
+import { StatusPill } from "./StatusPill";
 
 /**
- * The exclusion audit as ledger rows: each checklist item is ticked (jade),
- * queried (amber wavy) or stamped MISSING (terracotta), with the auditor's
- * marginal note tied on by a leader line. `revealCount` drives the staged
- * reveal from the hero; each row's mark draws as it appears.
+ * The exclusion audit as a clean checklist card: each item carries a status
+ * pill (✓ Specified / Vague / MISSING) and the auditor's note as a
+ * secondary-text line beneath. `revealCount` drives the staged reveal; each
+ * pill scales in at 120ms.
  */
 export function ChecklistLedger({
   findings,
@@ -24,50 +21,44 @@ export function ChecklistLedger({
   const shown = findings.slice(0, Math.max(0, revealCount));
 
   return (
-    <ul style={{ display: "grid", gap: "0.15rem", listStyle: "none", margin: 0, padding: 0 }}>
-      {shown.map((f, i) => {
-        const wash =
-          f.status === "missing" ? "var(--flag-tint)" : f.status === "vague" ? "var(--amber-tint)" : "transparent";
-        const stampLabel = f.severity === "high" ? "MISSING" : "NOT SPECIFIED";
-        return (
+    <div className="card" style={{ padding: "0.4rem 1rem" }}>
+      <ul style={{ display: "grid", listStyle: "none", margin: 0, padding: 0 }}>
+        {shown.map((f, i) => (
           <motion.li
             key={f.item}
-            initial={reduce ? false : { opacity: 0, y: 6 }}
+            initial={reduce ? false : { opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.24, ease: "easeOut" }}
+            transition={reduce ? { duration: 0 } : { duration: 0.18, ease: "easeOut" }}
             style={{
               display: "grid",
-              gridTemplateColumns: "auto 1fr",
-              gap: "0.75rem",
+              gridTemplateColumns: "1fr auto",
+              gap: "0.75rem 1rem",
               alignItems: "start",
-              padding: "0.7rem 0.7rem",
-              background: wash,
-              borderRadius: "2px",
+              padding: "0.85rem 0",
+              borderTop: i === 0 ? "none" : "1px solid var(--line)",
             }}
           >
-            <span style={{ paddingTop: "0.05rem" }}>
-              <StatusMark status={f.status} drawn delay={reduce ? 0 : 0.05} />
-            </span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", flexWrap: "wrap", justifyContent: "space-between" }}>
-                <span className="t-small" style={{ color: "var(--ink)", fontWeight: 500 }}>
-                  {f.status === "vague" ? (
-                    <AmberWavyUnderline drawn delay={reduce ? 0 : 0.15}>{f.item}</AmberWavyUnderline>
-                  ) : (
-                    f.item
-                  )}
-                </span>
-                {f.status === "missing" && <TerracottaStamp label={stampLabel} delay={reduce ? 0 : 0.18} />}
-              </div>
-              <div style={{ marginTop: "0.4rem" }}>
-                <MarginaliaNote severity={f.severity} delay={reduce ? 0 : 0.2}>
+              <span className="t-small" style={{ color: "var(--ink)", fontWeight: 500 }}>
+                {f.item}
+              </span>
+              {f.note && (
+                <span
+                  className="t-micro"
+                  style={{
+                    display: "block",
+                    color: f.status === "missing" ? "var(--bad)" : "var(--ink-tertiary)",
+                    marginTop: "0.25rem",
+                  }}
+                >
                   {f.note}
-                </MarginaliaNote>
-              </div>
+                </span>
+              )}
             </div>
+            <StatusPill status={f.status} animate={!reduce} />
           </motion.li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </div>
   );
 }

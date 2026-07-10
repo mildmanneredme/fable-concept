@@ -1,86 +1,171 @@
 "use client";
 
 import { Exhibit } from "@/components/site/Exhibit";
+import { CheckGlyph } from "@/components/ledger/Glyphs";
 
-const TARIFF = [
+interface Tier {
+  eyebrow: string;
+  name: string;
+  price: string;
+  priceNote: string;
+  detail: string;
+  features: string[];
+  cta: string;
+  recommended?: boolean;
+}
+
+const TIERS: Tier[] = [
   {
-    tier: "Free",
+    eyebrow: "For a first look",
     name: "True-Cost analysis",
-    detail: "One quote, extracted line by line, with every exclusion flagged. Yours to keep.",
     price: "$0",
+    priceNote: "free",
+    detail: "One quote, read line by line.",
+    features: ["One quote extracted line by line", "Every exclusion flagged", "True-cost delta", "Yours to keep"],
+    cta: "Start free",
   },
   {
-    tier: "Rung 1",
+    eyebrow: "For two or more quotes",
     name: "True-Cost comparison",
-    detail: "Two or more quotes normalized side by side, plus the verified-price benchmark.",
     price: "$99",
+    priceNote: "flat",
+    detail: "Line quotes up side by side.",
+    features: ["Two or more quotes, normalized", "Side-by-side red-flag cells", "Verified-price benchmark"],
+    cta: "Choose plan",
   },
   {
-    tier: "Rung 2",
+    eyebrow: "For your whole trip",
     name: "Dental navigation package",
-    detail: "A standardized treatment plan, three vetted-clinic quotes with materials and warranty verified, and a trip plan.",
     price: "$450",
+    priceNote: "flat",
+    detail: "De-risk a $20,000 mouth.",
+    features: [
+      "A standardized treatment plan",
+      "Three vetted-clinic quotes — materials & warranty verified",
+      "A full trip plan",
+    ],
+    cta: "Choose plan",
+    recommended: true,
   },
   {
-    tier: "Rung 3",
+    eyebrow: "For major surgery",
     name: "Major procedure navigation",
-    detail: "Surgery, IVF or orthopedic self-pay — with records translation and consultation prep.",
     price: "$1,200",
-  },
-  {
-    tier: "Add-on",
-    name: "Aftercare bridge",
-    detail: "Ninety days of structured check-ins, a GP-ready record pack, and provider escalation.",
-    price: "$250",
+    priceNote: "flat",
+    detail: "Surgery, IVF, orthopedic self-pay.",
+    features: ["Records translation", "Consultation prep", "End-to-end coordination"],
+    cta: "Choose plan",
   },
 ];
+
+const ADDON = {
+  name: "Aftercare bridge",
+  price: "$250",
+  detail: "Ninety days of structured check-ins, a GP-ready record pack, and provider escalation.",
+};
+
+function PriceBlock({ price, note }: { price: string; note: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "baseline", gap: "0.4rem" }}>
+      <span style={{ fontSize: "2.375rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--ink)" }} className="tnum">
+        {price}
+      </span>
+      <span className="t-small" style={{ color: "var(--ink-tertiary)" }}>{note}</span>
+    </div>
+  );
+}
+
+function TierCard({ t }: { t: Tier }) {
+  return (
+    <div
+      className="card"
+      style={{
+        padding: "1.4rem",
+        display: "flex",
+        flexDirection: "column",
+        gap: "1.1rem",
+        ...(t.recommended
+          ? { borderColor: "var(--accent)", boxShadow: "inset 0 0 0 1px var(--accent)" }
+          : {}),
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", minHeight: "1.3rem" }}>
+        <span className="t-eyebrow">{t.eyebrow}</span>
+        {t.recommended && <span className="pill pill-accent">Most chosen</span>}
+      </div>
+
+      <div>
+        <h3 className="t-card-title" style={{ color: "var(--ink)", margin: 0 }}>{t.name}</h3>
+        <p className="t-small" style={{ color: "var(--ink-secondary)", marginTop: "0.35rem" }}>{t.detail}</p>
+      </div>
+
+      <PriceBlock price={t.price} note={t.priceNote} />
+
+      <ul style={{ display: "grid", gap: "0.7rem", margin: 0, padding: 0, listStyle: "none", flex: 1 }}>
+        {t.features.map((f) => (
+          <li key={f} style={{ display: "flex", gap: "0.55rem", alignItems: "flex-start" }}>
+            <span style={{ flex: "0 0 auto", marginTop: "0.1rem" }}><CheckGlyph size={16} color="var(--accent)" /></span>
+            <span className="t-small" style={{ color: "var(--ink)" }}>{f}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div>
+        <button className={`btn btn-block ${t.recommended ? "btn-primary" : "btn-secondary"}`}>{t.cta}</button>
+        <p className="disclosure" style={{ marginTop: "0.6rem", textAlign: "center" }}>Demo mode — no checkout.</p>
+      </div>
+    </div>
+  );
+}
 
 export function Pricing() {
   return (
     <Exhibit
       id="pricing"
-      letter="H"
       label="Pricing"
       title="Published like a tariff. Paid like a flat fee."
       lede="The price is the brand. $450 to de-risk a $20,000 mouth — and not one baht of it comes from a clinic."
     >
-      <div className="tariff">
-        {TARIFF.map((t) => (
-          <div key={t.name} className="tariff-row">
-            <div className="tariff-tier">
-              <span className="font-mono t-micro" style={{ color: "var(--ink-faint)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t.tier}</span>
-              <span className="t-title" style={{ display: "block", marginTop: "0.2rem" }}>{t.name}</span>
-            </div>
-            <p className="t-body" style={{ color: "var(--ink-soft)", margin: 0, maxWidth: "52ch" }}>{t.detail}</p>
-            <span className="font-mono tariff-price">
-              {t.price === "$0" ? "Free" : (
-                <>{t.price}<span style={{ color: "var(--ink-faint)", fontSize: "0.6875rem" }}> flat</span></>
-              )}
-            </span>
-          </div>
+      <div className="pricing-grid">
+        {TIERS.map((t) => (
+          <TierCard key={t.name} t={t} />
         ))}
       </div>
 
-      {/* No-commission guarantee — a signed statement */}
-      <figure
-        className="paper-raised"
-        style={{ marginTop: "3rem", padding: "clamp(1.6rem, 4vw, 2.6rem)", maxWidth: "62ch" }}
+      {/* Add-on — slim full-width card */}
+      <div
+        className="card"
+        style={{
+          marginTop: "1rem",
+          padding: "1.2rem 1.4rem",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "1.2rem",
+          flexWrap: "wrap",
+        }}
       >
-        <hr className="hairline" style={{ marginBottom: "1.4rem" }} />
-        <blockquote style={{ margin: 0 }}>
-          <p
-            className="font-display"
-            style={{ fontStyle: "italic", fontSize: "clamp(1.25rem, 2.6vw, 1.6rem)", lineHeight: 1.35, color: "var(--ink)", margin: 0, fontWeight: 420 }}
-          >
-            We take no commission, referral fee, or kickback from any clinic or hospital — not now,
-            not ever. If a clinic offers us one, we decline it, and we will tell you they offered.
-            You are the only party who pays us, so you are the only party we answer to.
-          </p>
-        </blockquote>
-        <figcaption className="font-mono" style={{ marginTop: "1.4rem", color: "var(--ink-soft)", fontSize: "0.8125rem", letterSpacing: "0.04em" }}>
-          — Patientside
-        </figcaption>
-      </figure>
+        <div style={{ display: "flex", alignItems: "baseline", gap: "0.9rem", flexWrap: "wrap" }}>
+          <span className="t-card-title" style={{ color: "var(--ink)" }}>{ADDON.name}</span>
+          <span className="pill pill-neutral">Add-on</span>
+          <span className="t-small" style={{ color: "var(--ink-secondary)", maxWidth: "52ch" }}>{ADDON.detail}</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: "0.9rem" }}>
+          <span style={{ fontSize: "1.5rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--ink)" }} className="tnum">{ADDON.price}</span>
+          <button className="btn btn-secondary">Add aftercare</button>
+        </div>
+      </div>
+
+      {/* No-commission pledge card */}
+      <div className="card" style={{ marginTop: "2rem", padding: "clamp(1.6rem, 4vw, 2.4rem)", maxWidth: "68ch" }}>
+        <span className="pill pill-good" style={{ marginBottom: "1.1rem" }}>✓ No clinic commissions — ever</span>
+        <p style={{ fontSize: "1.375rem", fontWeight: 600, lineHeight: 1.35, color: "var(--ink)", margin: "0.6rem 0 0", letterSpacing: "-0.01em" }}>
+          We take no commission, referral fee, or kickback from any clinic or hospital — not now,
+          not ever. If a clinic offers us one, we decline it, and we will tell you they offered.
+          You are the only party who pays us, so you are the only party we answer to.
+        </p>
+        <p className="t-small" style={{ color: "var(--ink-secondary)", marginTop: "1.2rem" }}>— Patientside</p>
+      </div>
     </Exhibit>
   );
 }

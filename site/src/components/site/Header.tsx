@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ThemeToggle } from "./ThemeToggle";
+import { BrandGlyph } from "./BrandGlyph";
 
-/** Sticky paper header; grows a hairline + faint lift once the page scrolls. */
+const NAV = [
+  ["How it works", "#how"],
+  ["Pricing", "#pricing"],
+  ["FAQ", "#faq"],
+] as const;
+
+/** White header; grows a hairline bottom border once the page scrolls. */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -20,11 +26,9 @@ export function Header() {
         position: "sticky",
         top: 0,
         zIndex: 50,
-        background: scrolled
-          ? "color-mix(in srgb, var(--paper) 88%, transparent)"
-          : "transparent",
-        backdropFilter: scrolled ? "saturate(1.1) blur(6px)" : "none",
-        borderBottom: `1px solid ${scrolled ? "var(--hairline)" : "transparent"}`,
+        background: scrolled ? "color-mix(in srgb, var(--bg) 90%, transparent)" : "var(--bg)",
+        backdropFilter: scrolled ? "saturate(1.1) blur(8px)" : "none",
+        borderBottom: `1px solid ${scrolled ? "var(--line)" : "transparent"}`,
         transition: "background 0.2s ease, border-color 0.2s ease",
       }}
     >
@@ -41,25 +45,41 @@ export function Header() {
       >
         <a
           href="#top"
-          style={{ textDecoration: "none", color: "var(--ink)", display: "inline-flex", flexDirection: "column", lineHeight: 1.1 }}
+          style={{
+            textDecoration: "none",
+            color: "var(--ink)",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.55rem",
+          }}
         >
-          <span
-            className="font-mono"
-            style={{ fontWeight: 600, letterSpacing: "0.22em", fontSize: "0.9375rem" }}
-          >
-            PATIENTSIDE
-          </span>
-          <span
-            className="font-mono"
-            style={{ color: "var(--ink-faint)", fontSize: "0.625rem", letterSpacing: "0.06em", marginTop: "0.15rem" }}
-          >
-            Paid by you. Never by clinics.
-          </span>
+          <BrandGlyph size={28} />
+          <span style={{ fontWeight: 650, fontSize: "1.0625rem", letterSpacing: "-0.01em" }}>Patientside</span>
         </a>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-          <ThemeToggle />
-          <a href="#analyzer" className="btn btn-primary" style={{ padding: "0.6rem 1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+          <nav
+            aria-label="Primary"
+            style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}
+            className="ps-header-nav"
+          >
+            {NAV.map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="t-ui"
+                style={{
+                  color: "var(--ink-secondary)",
+                  textDecoration: "none",
+                  padding: "0.5rem 0.7rem",
+                  borderRadius: "8px",
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          <a href="#analyzer" className="btn btn-primary" style={{ padding: "0.6rem 1rem", marginLeft: "0.4rem" }}>
             Analyze a quote
           </a>
         </div>

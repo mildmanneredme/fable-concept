@@ -113,12 +113,12 @@ function RecordsBridge() {
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "1rem", marginBottom: "1.2rem" }}>
         <div>
-          <p className="t-eyebrow" style={{ marginBottom: "0.5rem" }}>Records bridge</p>
-          <h3 className="t-title" style={{ margin: 0 }}>The record that travels home with you.</h3>
+          <p className="t-eyebrow" style={{ marginBottom: "0.4rem" }}>Records bridge</p>
+          <h3 className="t-section-sm" style={{ margin: 0, color: "var(--ink)" }}>The record that travels home with you.</h3>
         </div>
         {!started ? (
           <button className="btn btn-primary" onClick={translate} disabled={loading}>
-            {loading ? "Reading the record…" : "Translate this record"}
+            {loading ? "Reading the record…" : "Translate this record →"}
           </button>
         ) : !typingDone ? (
           <button className="btn btn-secondary" onClick={skip}>Skip typing</button>
@@ -126,23 +126,23 @@ function RecordsBridge() {
       </div>
 
       {error && (
-        <p className="t-small" role="alert" style={{ color: "var(--flag)", marginBottom: "1rem" }}>
+        <p className="t-small" role="alert" style={{ color: "var(--bad)", marginBottom: "1rem" }}>
           {error}
         </p>
       )}
 
       <div className="two-up" style={{ alignItems: "stretch" }}>
         {/* Thai source */}
-        <div className="paper-card" style={{ padding: "1.3rem" }}>
-          <p className="font-mono t-micro" style={{ color: "var(--ink-faint)", marginBottom: "0.8rem" }}>SOURCE · THAI DISCHARGE SUMMARY</p>
+        <div className="card" style={{ padding: "1.3rem" }}>
+          <p className="t-eyebrow" style={{ marginBottom: "0.8rem" }}>Source · Thai discharge summary</p>
           <pre
             style={{
-              fontFamily: "var(--font-sans), system-ui, sans-serif",
+              fontFamily: "inherit",
               whiteSpace: "pre-wrap",
               wordBreak: "break-word",
               fontSize: "0.8125rem",
               lineHeight: 1.7,
-              color: "var(--ink-soft)",
+              color: "var(--ink-secondary)",
               margin: 0,
             }}
           >
@@ -151,10 +151,10 @@ function RecordsBridge() {
         </div>
 
         {/* English letter, types in */}
-        <div className="paper-raised" style={{ padding: "1.3rem", minHeight: 260 }}>
-          <p className="font-mono t-micro" style={{ color: "var(--jade)", marginBottom: "0.8rem" }}>OUTPUT · GP-READY ENGLISH LETTER</p>
+        <div className="card" style={{ padding: "1.3rem", minHeight: 260 }}>
+          <p className="t-eyebrow" style={{ color: "var(--accent)", marginBottom: "0.8rem" }}>Output · GP-ready English letter</p>
           {!started ? (
-            <p className="t-small" style={{ color: "var(--ink-faint)" }}>
+            <p className="t-small" style={{ color: "var(--ink-tertiary)" }}>
               A GP-ready English letter — procedure, materials and lot number, medications with dosages,
               follow-up protocol, and the treating provider&apos;s red-flag list — appears here.
             </p>
@@ -162,11 +162,11 @@ function RecordsBridge() {
             <pre
               aria-live="polite"
               style={{
-                fontFamily: "var(--font-mono), monospace",
+                fontFamily: "inherit",
                 whiteSpace: "pre-wrap",
                 wordBreak: "break-word",
-                fontSize: "0.78rem",
-                lineHeight: 1.65,
+                fontSize: "0.8125rem",
+                lineHeight: 1.7,
                 color: "var(--ink)",
                 margin: 0,
               }}
@@ -186,37 +186,36 @@ export function AftercareBridge() {
   return (
     <Exhibit
       id="aftercare"
-      letter="G"
       label="Aftercare bridge"
       title="Aftercare that doesn't end at the airport."
       lede="The facilitator's commission was earned at booking. Ours isn't — so the ninety days after surgery are part of the flat fee: structured check-ins, and a record your dentist at home can actually use."
     >
-      {/* 90-day timeline — one horizontal graphic (stacks on mobile) */}
+      {/* 90-day timeline — numbered stepper (stacks on mobile) */}
       <div className="timeline" role="list" aria-label="90-day aftercare timeline">
         {MILESTONES.map((m, i) => (
           <motion.div
             key={m.day}
             role="listitem"
             className="timeline-node"
-            initial={reduce ? false : { opacity: 0, y: 12 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={reduce ? { duration: 0 } : { duration: 0.35, delay: i * 0.05 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.3, delay: i * 0.05 }}
           >
             <div className="timeline-marker" aria-hidden>
-              <span className="timeline-dot" style={{ background: i === 0 ? "var(--jade)" : "var(--paper)" }} />
-              {i < MILESTONES.length - 1 && <span className="timeline-line" />}
+              <span className={`timeline-dot${i === 0 ? " is-filled" : ""}`}>{i + 1}</span>
+              {i < MILESTONES.length - 1 && <span className={`timeline-line${i === 0 ? " is-filled" : ""}`} />}
             </div>
             <div style={{ paddingTop: "0.2rem" }}>
-              <p className="font-mono t-micro" style={{ color: "var(--jade)", letterSpacing: "0.06em" }}>{m.day}</p>
-              <p className="t-body" style={{ color: "var(--ink)", fontWeight: 600, margin: "0.2rem 0 0.2rem" }}>{m.title}</p>
-              <p className="t-small" style={{ color: "var(--ink-soft)", margin: 0, maxWidth: "22ch" }}>{m.note}</p>
+              <p className="t-micro" style={{ color: "var(--accent)", fontWeight: 600 }}>{m.day}</p>
+              <p className="t-small" style={{ color: "var(--ink)", fontWeight: 600, margin: "0.2rem 0 0.2rem" }}>{m.title}</p>
+              <p className="t-small" style={{ color: "var(--ink-secondary)", margin: 0, maxWidth: "22ch" }}>{m.note}</p>
             </div>
           </motion.div>
         ))}
       </div>
 
-      <p className="disclosure" style={{ marginTop: "1.2rem", marginBottom: "3rem" }}>
+      <p className="disclosure" style={{ marginTop: "1.4rem", marginBottom: "3rem" }}>
         Structured check-ins and record escalation — information and coordination, never diagnosis or triage.
       </p>
 

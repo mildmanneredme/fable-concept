@@ -37,34 +37,33 @@ export function Faq() {
   return (
     <Exhibit
       id="faq"
-      letter="J"
       label="Questions & disclosures"
       title="The careful print, in plain sight."
       lede="If a claim matters, it belongs where you can read it — not buried in a footer."
     >
-      <div style={{ maxWidth: "70ch" }}>
+      <div style={{ maxWidth: "72ch" }}>
         {FAQ.map((f) => (
           <details className="faq" key={f.q}>
-            <summary className="t-body">{f.q}</summary>
-            <p className="t-body" style={{ color: "var(--ink-soft)", marginTop: "0.9rem", maxWidth: "62ch" }}>{f.a}</p>
+            <summary>{f.q}</summary>
+            <p className="t-body" style={{ marginTop: 0, paddingBottom: "1.15rem", maxWidth: "64ch" }}>{f.a}</p>
           </details>
         ))}
       </div>
 
-      <div className="paper-card" style={{ marginTop: "2.5rem", padding: "clamp(1.4rem, 3vw, 2rem)", maxWidth: "72ch" }}>
+      <div className="panel-subtle" style={{ marginTop: "2.5rem", padding: "clamp(1.4rem, 3vw, 2rem)", maxWidth: "74ch" }}>
         <p className="t-eyebrow" style={{ marginBottom: "1rem" }}>Disclosures</p>
         <div style={{ display: "grid", gap: "0.9rem" }}>
-          <p className="t-small" style={{ color: "var(--ink-soft)", margin: 0 }}>
+          <p className="t-small" style={{ color: "var(--ink-secondary)", margin: 0 }}>
             Patientside provides document intelligence, curation, and coordination. It is not a
             medical or dental practice, a facilitator paid by clinics, or a tour operator. Patients
             contract and pay hospitals directly.
           </p>
-          <p className="t-small" style={{ color: "var(--ink-soft)", margin: 0 }}>
+          <p className="t-small" style={{ color: "var(--ink-secondary)", margin: 0 }}>
             All figures, quotes, clinics, and records on this site are fictional samples created for
             demonstration. They are not offers, endorsements, or comparative verdicts on any real
             provider.
           </p>
-          <p className="t-small" style={{ color: "var(--ink-soft)", margin: 0 }}>
+          <p className="t-small" style={{ color: "var(--ink-secondary)", margin: 0 }}>
             Flagged for your review — not medical or financial advice.
           </p>
         </div>

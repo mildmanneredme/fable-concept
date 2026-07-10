@@ -14,33 +14,27 @@ const COUNTRY_LABEL: Record<HomeCountry, string> = {
 
 function Bar({
   label,
-  lowPct,
-  highPct,
-  color,
   valueLabel,
+  widthPct,
+  tone,
 }: {
   label: string;
-  lowPct: number;
-  highPct: number;
-  color: string;
   valueLabel: string;
+  widthPct: number;
+  tone: "accent" | "muted";
 }) {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.4rem" }}>
-        <span className="font-mono t-small" style={{ color: "var(--ink)" }}>{label}</span>
-        <span className="font-mono t-small" style={{ color: "var(--ink-soft)" }}>{valueLabel}</span>
+        <span className="t-ui" style={{ color: "var(--ink-secondary)" }}>{label}</span>
+        <span className="t-ui tnum" style={{ color: "var(--ink)", fontWeight: 600 }}>{valueLabel}</span>
       </div>
-      <div style={{ position: "relative", height: 14, background: "var(--paper-3)", borderRadius: 2 }}>
+      <div className="bar-track">
         <div
+          className="bar-fill"
           style={{
-            position: "absolute",
-            left: `${lowPct}%`,
-            width: `${Math.max(1.5, highPct - lowPct)}%`,
-            top: 0,
-            bottom: 0,
-            background: color,
-            borderRadius: 2,
+            width: `${Math.max(6, widthPct)}%`,
+            background: tone === "accent" ? "var(--accent)" : "var(--ink-tertiary)",
           }}
         />
       </div>
@@ -70,16 +64,16 @@ export function SavingsCalculator() {
     const home = proc.homeTHB[country];
 
     const axisMax = home.high;
-    const toHome = (thb: number) => thb / fx.thbPerUnit;
-    const pct = (thb: number) => Math.min(100, (thb / axisMax) * 100);
+    const toHome = (v: number) => v / fx.thbPerUnit;
+    const pct = (v: number) => Math.min(100, (v / axisMax) * 100);
 
     const savingsLow = Math.max(0, home.low - thaiHigh);
     const savingsHigh = Math.max(0, home.high - thaiLow);
 
     return {
       fx,
-      thai: { low: thaiLow, high: thaiHigh, lowPct: pct(thaiLow), highPct: pct(thaiHigh) },
-      home: { low: home.low, high: home.high, lowPct: pct(home.low), highPct: pct(home.high) },
+      thai: { low: thaiLow, high: thaiHigh, pct: pct(thaiHigh) },
+      home: { low: home.low, high: home.high, pct: pct(home.high) },
       savings: { low: savingsLow, high: savingsHigh },
       toHome,
     };
@@ -88,76 +82,77 @@ export function SavingsCalculator() {
   return (
     <Exhibit
       id="savings"
-      letter="F"
       label="Savings estimator"
       title="An honest range — flights, hotel, and the visits nobody quotes."
       lede="No dashboard, no false precision. Pick a procedure and where you're travelling from; the estimate is a band, because an honest number is."
     >
       <div className="two-up" style={{ alignItems: "start" }}>
-        <div className="paper-card" style={{ padding: "clamp(1.4rem, 3vw, 2rem)" }}>
-          <div style={{ display: "grid", gap: "1.2rem" }}>
+        <div className="card" style={{ padding: "clamp(1.4rem, 3vw, 1.8rem)" }}>
+          <div style={{ display: "grid", gap: "1.1rem" }}>
             <label style={{ display: "grid", gap: "0.4rem" }}>
-              <span className="t-eyebrow">Procedure</span>
-              <select
-                value={procKey}
-                onChange={(e) => setProcKey(e.target.value)}
-                style={selectStyle}
-              >
+              <span className="t-ui" style={{ color: "var(--ink-secondary)" }}>Procedure</span>
+              <select className="field" value={procKey} onChange={(e) => setProcKey(e.target.value)}>
                 {bench?.procedures.map((p) => (
                   <option key={p.key} value={p.key}>{p.name}</option>
                 ))}
               </select>
             </label>
             <label style={{ display: "grid", gap: "0.4rem" }}>
-              <span className="t-eyebrow">Travelling from</span>
-              <select
-                value={country}
-                onChange={(e) => setCountry(e.target.value as HomeCountry)}
-                style={selectStyle}
-              >
+              <span className="t-ui" style={{ color: "var(--ink-secondary)" }}>Travelling from</span>
+              <select className="field" value={country} onChange={(e) => setCountry(e.target.value as HomeCountry)}>
                 {(Object.keys(COUNTRY_LABEL) as HomeCountry[]).map((c) => (
                   <option key={c} value={c}>{COUNTRY_LABEL[c]}</option>
                 ))}
               </select>
             </label>
           </div>
-          <p className="disclosure" style={{ marginTop: "1.4rem" }}>
+          <p className="disclosure" style={{ marginTop: "1.3rem" }}>
             {bench?.freshnessLabel}. {bench?.fxNote}
           </p>
         </div>
 
-        <div className="paper-raised" style={{ padding: "clamp(1.4rem, 3vw, 2rem)" }}>
+        <div className="card" style={{ padding: "clamp(1.4rem, 3vw, 1.8rem)" }}>
           {!result ? (
-            <p className="font-mono t-small" style={{ color: "var(--ink-soft)" }}>Loading benchmark…</p>
+            <p className="t-small" style={{ color: "var(--ink-secondary)" }}>Loading benchmark…</p>
           ) : (
             <>
-              <div style={{ display: "grid", gap: "1.3rem" }}>
+              {/* Stat-card pair */}
+              <div style={{ display: "grid", gap: "0.85rem", gridTemplateColumns: "1fr 1fr" }}>
+                <div className="stat-card">
+                  <span className="stat-label">Thailand, all-in</span>
+                  <span className="stat-value" style={{ fontSize: "clamp(1.25rem, 2.6vw, 1.6rem)" }}>
+                    {money(result.toHome(result.thai.low), result.fx.symbol)}–{money(result.toHome(result.thai.high), result.fx.symbol)}
+                  </span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-label">Estimated savings</span>
+                  <span className="stat-value" style={{ fontSize: "clamp(1.25rem, 2.6vw, 1.6rem)" }}>
+                    {money(result.toHome(result.savings.low), result.fx.symbol)}–{money(result.toHome(result.savings.high), result.fx.symbol)}
+                  </span>
+                  <span className="trend trend-up" style={{ alignSelf: "flex-start" }}>you keep</span>
+                </div>
+              </div>
+
+              {/* Blue bar comparison */}
+              <div style={{ marginTop: "1.4rem", display: "grid", gap: "0.9rem" }}>
                 <Bar
                   label={`Typical ${country} quote`}
-                  lowPct={result.home.lowPct}
-                  highPct={result.home.highPct}
-                  color="var(--ink-soft)"
                   valueLabel={`${money(result.toHome(result.home.low), result.fx.symbol)}–${money(result.toHome(result.home.high), result.fx.symbol)}`}
+                  widthPct={result.home.pct}
+                  tone="muted"
                 />
                 <Bar
                   label="Thailand, all-in"
-                  lowPct={result.thai.lowPct}
-                  highPct={result.thai.highPct}
-                  color="var(--jade)"
                   valueLabel={`${money(result.toHome(result.thai.low), result.fx.symbol)}–${money(result.toHome(result.thai.high), result.fx.symbol)}`}
+                  widthPct={result.thai.pct}
+                  tone="accent"
                 />
               </div>
 
-              <div className="paper-card" style={{ marginTop: "1.6rem", padding: "1.1rem 1.3rem", background: "var(--jade-tint)" }}>
-                <p className="t-eyebrow" style={{ marginBottom: "0.5rem" }}>Estimated savings</p>
-                <p className="font-display" style={{ fontSize: "clamp(1.75rem, 4vw, 2.4rem)", color: "var(--jade)", fontWeight: 460, lineHeight: 1 }}>
-                  {money(result.toHome(result.savings.low), result.fx.symbol)}–{money(result.toHome(result.savings.high), result.fx.symbol)}
-                </p>
-                <p className="t-small" style={{ color: "var(--ink-soft)", marginTop: "0.6rem" }}>
-                  All-in for Thailand already includes return flights, {money(result.toHome(bench!.stayTHB.hotelPerNightLow * bench!.stayTHB.nightsLow), result.fx.symbol)}+ of hotel, and {bench!.hiddenVisitsTHB.note.toLowerCase()}
-                </p>
-              </div>
-              <p className="disclosure" style={{ marginTop: "1rem" }}>
+              <p className="t-small" style={{ color: "var(--ink-secondary)", marginTop: "1.2rem" }}>
+                All-in for Thailand already includes return flights, {money(result.toHome(bench!.stayTHB.hotelPerNightLow * bench!.stayTHB.nightsLow), result.fx.symbol)}+ of hotel, and {bench!.hiddenVisitsTHB.note.toLowerCase()}
+              </p>
+              <p className="disclosure" style={{ marginTop: "0.8rem" }}>
                 Ranges for planning, not a quote. Flagged for your review — not medical or financial advice.
               </p>
             </>
@@ -167,15 +162,3 @@ export function SavingsCalculator() {
     </Exhibit>
   );
 }
-
-const selectStyle: React.CSSProperties = {
-  fontFamily: "var(--font-sans), system-ui, sans-serif",
-  fontSize: "1rem",
-  padding: "0.7rem 0.8rem",
-  borderRadius: "2px",
-  border: "1px solid var(--hairline)",
-  background: "var(--paper)",
-  color: "var(--ink)",
-  appearance: "none",
-  width: "100%",
-};
