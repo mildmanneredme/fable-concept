@@ -6,6 +6,9 @@
 Built overnight as a full concept demonstration — business research, brand, a functional
 AI-powered website, and a launch film — by Claude (Fable 5 planning + Opus 4.8 build agents).
 
+**Live demo: [patientside-nine.vercel.app](https://patientside-nine.vercel.app)** —
+deployed on Vercel (project `patientside`); the Gemini features are live model calls.
+
 ---
 
 ## The business
@@ -73,6 +76,14 @@ npm run dev -w site         # → http://localhost:3000
 smoke test. The site needs only `GEMINI_API_KEY` at runtime — and it reads it through
 `site/.env.local`, so the symlink step above is required on a fresh clone (`/api/health`
 reports `hasGeminiKey:false` without it).
+
+### Deploy (Vercel)
+
+The production deployment lives at [patientside-nine.vercel.app](https://patientside-nine.vercel.app).
+To redeploy: `cd site && npx vercel deploy --prod` (project is linked via `site/.vercel/`;
+`GEMINI_API_KEY` is set as an encrypted production env var). Note: `site/.env.local` is a
+real file locally (not the symlink) so Vercel CLI tooling can never write through into the
+root `.env`; keep it that way.
 
 ## The launch film
 

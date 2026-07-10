@@ -1,0 +1,3 @@
+# Never upload local env (symlink to repo-root .env with all provider keys)
+.env.local
+.env*
